@@ -1,4 +1,4 @@
-// EMO-LAB 的產品（內容取自各產品網站，2026-11-29）
+// EMO-LAB 的作品（內容取自各作品網站，2026-11-29）
 export type Product = {
   name: string;
   tagline: string;

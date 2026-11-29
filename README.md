@@ -7,8 +7,8 @@
 內容整理自 <https://www.yucheng208.net/>（張育丞）與 <https://roy.emo-lab.com/zho/>（龍禹丞），以**兩站共同列出**的論文、專利與榮譽為主。資料集中在：
 
 - `src/data/lab.ts`：成員、研究方向、共同論文、共同專利、共同榮譽
-- `src/data/products.ts`：產品（Fan Control、Container Desk、解碼你的名字）
-- `public/images/`：品牌素材（logo、主視覺、研究圖、小墨貼圖）、團隊照片與產品截圖
+- `src/data/products.ts`：作品（Fan Control、Container Desk、解碼你的名字）
+- `public/images/`：品牌素材（logo、主視覺影片、研究圖、小墨貼圖）、團隊照片與作品截圖
 
 ## 開發
 
