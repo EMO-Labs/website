@@ -81,7 +81,20 @@ const honorFilters = [
             themes.map((t) => (
               <li class="frame">
                 <div class="scan">
-                  <img src={t.image} alt="" width="724" height="724" loading="lazy" />
+                  <video
+                    class="lazy-video"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    poster={t.image}
+                    width="720"
+                    height="720"
+                    aria-hidden="true"
+                  >
+                    <source src={`${t.video}.webm`} type="video/webm" />
+                    <source src={`${t.video}.mp4`} type="video/mp4" />
+                  </video>
                 </div>
                 <h3>{t.name}</h3>
                 <p>{t.detail}</p>
@@ -277,6 +290,20 @@ const honorFilters = [
 </Base>
 
 <script>
+  // 研究影片：進入畫面才載入播放，離開畫面就暫停；偏好減少動態時只顯示靜態圖
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const vids = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) v.play().catch(() => {});
+          else v.pause();
+        }),
+      { threshold: 0.25 },
+    );
+    document.querySelectorAll('.lazy-video').forEach((v) => vids.observe(v));
+  }
+
   // 小墨貼圖：進入畫面時跳出；滑過、點擊，或與同區段內容互動時做出對應動作
   const play = (el: Element | null | undefined) => {
     if (!el || el.classList.contains('play')) return;
@@ -477,14 +504,6 @@ const honorFilters = [
     gap: 2rem;
   }
 
-  .themes img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 1.25rem;
-    margin-bottom: 1.25rem;
-  }
 
   /* 研究圖：滑過時薄荷綠掃描線掃過，呼應電腦視覺 */
   .scan {
@@ -494,9 +513,13 @@ const honorFilters = [
     margin-bottom: 0.9rem;
   }
 
-  .scan img {
-    margin-bottom: 0;
-    border-radius: 0;
+  .scan video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--hero-bg);
     transition: transform 0.4s ease;
   }
 
@@ -510,7 +533,7 @@ const honorFilters = [
     pointer-events: none;
   }
 
-  .themes li:hover .scan img {
+  .themes li:hover .scan video {
     transform: scale(1.04);
   }
 
