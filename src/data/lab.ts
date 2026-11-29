@@ -72,16 +72,19 @@ export const themes = [
     name: '電腦視覺與手語辨識',
     detail: '以 YOLO 與骨架關鍵點做多人即時手語拼字，也用姿態估計守護工廠與校園安全。',
     image: '/images/research/research-computer-vision.webp',
+    video: '/video/research/computer-vision',
   },
   {
     name: '多模態 AI 與 LLM',
     detail: '整合語音、視覺與大型語言模型，應用在法律檢索與旅客服務。',
     image: '/images/research/research-ai.webp',
+    video: '/video/research/ai',
   },
   {
     name: '無人機與嵌入式系統',
     detail: '邊緣 AI 無人機自主導航，加上 ESP32 與感測器，把原型帶進真實場域。',
     image: '/images/research/research-drone-autonomy.webp',
+    video: '/video/research/drone-autonomy',
   },
 ];
 

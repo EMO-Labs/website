@@ -32,7 +32,7 @@ const honorFilters = [
     <div class="wrap top-inner">
     <a class="mark" href="/"><img src="/images/brand/logo.svg" alt="EMO Lab 首頁" width="150" height="41" /></a>
     <nav aria-label="主選單">
-      <a href="#products">產品</a>
+      <a href="#products">作品</a>
       <a href="#research">研究</a>
       <a href="#papers">論文</a>
       <a href="#honors">榮譽</a>
@@ -47,19 +47,28 @@ const honorFilters = [
       <div class="wrap hero-inner">
         <div class="hero-text">
           <h1>EMO-LAB</h1>
-          <p class="lede">
-            我們用電腦視覺讀懂手勢，把研究做成看得見、摸得到的原型：從即時手語拼字、多模態無人機，到每天都用得到的 Mac 工具。
-          </p>
+          <p class="lede"><span>讓EMO的情緒</span> <span>化為成長的動力</span></p>
           <div class="cta">
-            <a class="btn primary" href="#products"><span class="eyes" aria-hidden="true"><i></i><i></i></span>看我們的產品</a>
+            <a class="btn primary" href="#products"><span class="eyes" aria-hidden="true"><i></i><i></i></span>看我們的作品</a>
             <a class="btn ghost" href="#contact">聯絡我們</a>
           </div>
         </div>
+        <video
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="/video/hero-poster.webp"
+          width="1280"
+          height="720"
+          aria-hidden="true"
+        >
+          <source src="/video/hero.webm" type="video/webm" />
+          <source src="/video/hero.mp4" type="video/mp4" />
+        </video>
       </div>
-      <picture class="hero-art">
-        <source media="(max-width: 760px)" srcset="/images/brand/hero-mobile.webp" width="912" height="941" />
-        <img src="/images/brand/hero-desktop.webp" alt="" width="1672" height="941" fetchpriority="high" />
-      </picture>
     </section>
 
     <section class="section" id="research">
@@ -72,7 +81,20 @@ const honorFilters = [
             themes.map((t) => (
               <li class="frame">
                 <div class="scan">
-                  <img src={t.image} alt="" width="724" height="724" loading="lazy" />
+                  <video
+                    class="lazy-video"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    poster={t.image}
+                    width="720"
+                    height="720"
+                    aria-hidden="true"
+                  >
+                    <source src={`${t.video}.webm`} type="video/webm" />
+                    <source src={`${t.video}.mp4`} type="video/mp4" />
+                  </video>
                 </div>
                 <h3>{t.name}</h3>
                 <p>{t.detail}</p>
@@ -86,8 +108,8 @@ const honorFilters = [
     <section class="section" id="products">
       <div class="wrap">
         <div class="section-head">
-          <h2 class="det">我們的產品</h2>
-          <img class="sticker" src="/images/stickers/04-coding.webp" alt="" width="240" height="240" loading="lazy" />
+          <h2 class="det">我們的作品</h2>
+          <img class="sticker" data-anim="type" src="/images/stickers/04-coding.webp" alt="" width="240" height="240" loading="lazy" />
         </div>
         <ul class="products">
           {
@@ -113,7 +135,7 @@ const honorFilters = [
       <div class="wrap">
         <div class="section-head">
           <h2 class="det">論文</h2>
-          <img class="sticker" src="/images/stickers/02-thinking.webp" alt="" width="240" height="240" loading="lazy" />
+          <img class="sticker" data-anim="tilt" src="/images/stickers/02-thinking.webp" alt="" width="240" height="240" loading="lazy" />
         </div>
         <ol class="papers">
           {
@@ -155,7 +177,7 @@ const honorFilters = [
       <div class="wrap">
         <div class="section-head">
           <h2 class="det">榮譽</h2>
-          <img class="sticker" src="/images/stickers/07-success.webp" alt="" width="240" height="240" loading="lazy" />
+          <img class="sticker" data-anim="jump" src="/images/stickers/07-success.webp" alt="" width="240" height="240" loading="lazy" />
         </div>
         <div class="filters" role="group" aria-label="篩選榮譽">
           {
@@ -238,7 +260,7 @@ const honorFilters = [
       <div class="wrap contact">
         <div class="section-head">
           <h2 class="det">聯絡</h2>
-          <img class="sticker" src="/images/stickers/01-hello.webp" alt="" width="240" height="240" loading="lazy" />
+          <img class="sticker" data-anim="wave" src="/images/stickers/01-hello.webp" alt="" width="240" height="240" loading="lazy" />
         </div>
         <ul>
           {
@@ -268,6 +290,56 @@ const honorFilters = [
 </Base>
 
 <script>
+  // 研究影片：進入畫面才載入播放，離開畫面就暫停；偏好減少動態時只顯示靜態圖
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const vids = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) v.play().catch(() => {});
+          else v.pause();
+        }),
+      { threshold: 0.25 },
+    );
+    document.querySelectorAll('.lazy-video').forEach((v) => vids.observe(v));
+  }
+
+  // 小墨貼圖：進入畫面時跳出；滑過、點擊，或與同區段內容互動時做出對應動作
+  const play = (el: Element | null | undefined) => {
+    if (!el || el.classList.contains('play')) return;
+    el.classList.add('play');
+    el.addEventListener('animationend', () => el.classList.remove('play'), { once: true });
+  };
+  const stickers = document.querySelectorAll<HTMLElement>('.sticker[data-anim]');
+  const seen = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-in');
+        e.target.addEventListener('animationend', () => e.target.classList.add('done'), { once: true });
+        seen.unobserve(e.target);
+      }),
+    { threshold: 0.3 },
+  );
+  stickers.forEach((st) => {
+    seen.observe(st);
+    st.addEventListener('pointerenter', () => play(st));
+    st.addEventListener('click', () => play(st));
+    const section = st.closest('section');
+    section?.querySelectorAll('.frame, .chip').forEach((el) => {
+      el.addEventListener('pointerenter', () => play(st));
+      el.addEventListener('focusin', () => play(st));
+      el.addEventListener('click', () => play(st));
+    });
+  });
+
+  // 偏好減少動態時，主視覺影片停在第一格
+  const heroVideo = document.querySelector<HTMLVideoElement>('.hero-video');
+  if (heroVideo && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    heroVideo.removeAttribute('autoplay');
+    heroVideo.pause();
+  }
+
   // 榮譽篩選
   const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
   chips.forEach((chip) =>
@@ -352,25 +424,23 @@ const honorFilters = [
   }
 
   .hero-inner {
-    position: relative;
-    z-index: 1;
-    min-height: clamp(24rem, 44vw, 34rem);
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
     align-items: center;
-    padding-block: 1.5rem 2.5rem;
+    gap: 1rem;
+    padding-block: 0.5rem 1.5rem;
   }
 
   .hero-text {
     max-width: 30rem;
   }
 
-  .hero-art img {
-    position: absolute;
-    inset: 0;
+  /* 影片背景色與主視覺一致；左緣淡出，讓光環掃到邊緣時不會被切出硬邊 */
+  .hero-video {
+    display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: right center;
+    height: auto;
+    mask-image: linear-gradient(to right, transparent, #000 10%);
   }
 
   /* 主視覺固定淺色：按鈕不跟著深色模式反轉 */
@@ -394,9 +464,14 @@ const honorFilters = [
   }
 
   .lede {
-    margin-top: 1.5rem;
-    font-size: var(--step-1);
-    max-width: 32em;
+    margin-top: 1.25rem;
+    font-size: var(--step-2);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .lede span {
+    white-space: nowrap;
   }
 
   .cta {
@@ -429,14 +504,6 @@ const honorFilters = [
     gap: 2rem;
   }
 
-  .themes img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 1.25rem;
-    margin-bottom: 1.25rem;
-  }
 
   /* 研究圖：滑過時薄荷綠掃描線掃過，呼應電腦視覺 */
   .scan {
@@ -446,9 +513,13 @@ const honorFilters = [
     margin-bottom: 0.9rem;
   }
 
-  .scan img {
-    margin-bottom: 0;
-    border-radius: 0;
+  .scan video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--hero-bg);
     transition: transform 0.4s ease;
   }
 
@@ -462,7 +533,7 @@ const honorFilters = [
     pointer-events: none;
   }
 
-  .themes li:hover .scan img {
+  .themes li:hover .scan video {
     transform: scale(1.04);
   }
 
@@ -497,10 +568,6 @@ const honorFilters = [
     align-items: end;
   }
 
-  .sticker {
-    width: clamp(3.5rem, 7vw, 5rem);
-    height: auto;
-  }
 
   .papers {
     list-style: none;
@@ -829,13 +896,12 @@ const honorFilters = [
 
   @media (max-width: 760px) {
     .hero-inner {
-      min-height: 0;
+      grid-template-columns: 1fr;
       padding-block: 1.5rem 0;
     }
 
-    .hero-art img {
-      position: static;
-      height: auto;
+    .hero-video {
+      mask-image: none;
     }
 
     .photos {
