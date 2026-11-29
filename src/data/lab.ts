@@ -26,7 +26,7 @@ export const members: Member[] = [
     title: '研究者・大學講師・博士生',
     affiliation: '國立清華大學 資訊工程 博士班',
     bio: '研究應用 AI、大型語言模型（Large Language Model, LLM）、電腦視覺、資訊安全與物聯網，同時擔任大學講師，把研究做成真正幫得上忙的系統。',
-    avatar: 'https://avatars.githubusercontent.com/u/45489725?v=4',
+    avatar: '/images/team/ryan.webp',
     email: 'yucheng208[AT]outlook.com',
     links: [
       { label: '個人網站', href: 'https://www.yucheng208.net/' },
@@ -44,7 +44,7 @@ export const members: Member[] = [
     title: '研究者・發明者・工程師',
     affiliation: '國立臺北科技大學 人工智慧科技碩士學位學程',
     bio: '從電腦視覺、AI 與嵌入式系統出發，把研究問題做成可測試、可展示的原型：手語拼字、工廠安全辨識、智慧釣竿與捷運旅客服務。',
-    avatar: 'https://avatars.githubusercontent.com/u/98673872?v=4',
+    avatar: '/images/team/roy.webp',
     email: 'lyc@mail.emo-lab.com',
     links: [
       { label: '個人網站', href: 'https://roy.emo-lab.com/zho/' },

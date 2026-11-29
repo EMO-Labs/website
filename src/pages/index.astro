@@ -1,8 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import HandDetect from '../components/HandDetect.astro';
-import { members, themes, papers, patents, honors, schools } from '../data/lab';
-import { labSites } from '../data/sites';
+import { members, themes, papers, patents, honors } from '../data/lab';
+import { products } from '../data/products';
 
 const memberNames = ['Yu-Cheng Chang', 'Yu-Cheng Lung'];
 const splitAuthors = (s: string) =>
@@ -18,11 +17,11 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
   <header class="top wrap">
     <a class="mark" href="/" aria-label="EMO-LAB 首頁">EMO-LAB</a>
     <nav aria-label="主選單">
+      <a href="#products">產品</a>
       <a href="#research">研究</a>
       <a href="#papers">論文</a>
       <a href="#honors">榮譽</a>
       <a href="#team">成員</a>
-      <a href="#sites">實驗室網站</a>
       <a href="#contact">聯絡</a>
     </nav>
   </header>
@@ -34,22 +33,27 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
         <p class="lede">
           我們用電腦視覺讀懂手勢，把研究做成看得見、摸得到的原型：從即時手語拼字、多模態無人機，到發明展上的智慧充電樁。
         </p>
-        <p class="where">
-          成員出身{schools.join('與')}，以臺灣臺北為基地。
-        </p>
         <div class="cta">
-          <a class="btn primary" href="#papers">看共同論文</a>
+          <a class="btn primary" href="#products">看我們的產品</a>
           <a class="btn" href="#contact">聯絡我們</a>
         </div>
       </div>
-      <HandDetect />
+      <figure class="hero-photo">
+        <img
+          src="/images/team/team-taipei.webp"
+          alt="EMO-LAB 團隊成員在台北的合照"
+          width="1400"
+          height="779"
+          fetchpriority="high"
+        />
+        <span class="tag" aria-hidden="true">EMO-LAB</span>
+      </figure>
     </section>
 
     <section class="section" id="research">
       <div class="wrap">
         <div class="section-head">
-          <h2 class="det" data-count={`${themes.length} 個方向`}>研究方向</h2>
-          <p>兩位核心成員的研究交集：手語、視覺與能動手做的 AI 系統。</p>
+          <h2 class="det">研究方向</h2>
         </div>
         <dl class="themes">
           {
@@ -61,14 +65,42 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
             ))
           }
         </dl>
+        <div class="photos">
+          <img src="/images/team/e-event.webp" alt="團隊成員在 2025 E 化系統創意應用競賽現場" width="800" height="1200" loading="lazy" />
+          <img src="/images/team/tanet.webp" alt="張育丞在 TANET & ICS 2026 研討會發表" width="1000" height="750" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="det">我們的產品</h2>
+        </div>
+        <ul class="products">
+          {
+            products.map((p) => (
+              <li>
+                <a href={p.url} target="_blank" rel="noopener">
+                  <img src={p.image} alt={`${p.name} 網站畫面`} width="960" height="600" loading="lazy" />
+                  <div class="p-body">
+                    <h3>{p.name}</h3>
+                    <p class="p-tag">{p.tagline}</p>
+                    <p>{p.description}</p>
+                    <span class="go">前往網站</span>
+                  </div>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
 
     <section class="section" id="papers">
       <div class="wrap">
         <div class="section-head">
-          <h2 class="det" data-count={`${papers.length} 篇`}>共同論文</h2>
-          <p>張育丞與龍禹丞共同署名的研究發表，依時間由新到舊排列。</p>
+          <h2 class="det">論文</h2>
         </div>
         <ol class="papers">
           {
@@ -88,33 +120,28 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
                     </>
                   ))}
                 </p>
-                <p class="venue">
-                  {p.venue}，{p.place}，{p.date}
-                </p>
+                <p class="venue">{p.venue}</p>
               </li>
             ))
           }
         </ol>
         <div class="patent">
-          <h3>共同專利</h3>
+          <h3>專利</h3>
           {
             patents.map((p) => (
               <p>
-                <strong>{p.title}</strong>（{p.status}，{p.office}）<br />
-                <span class="authors">{p.authors}</span>
+                {p.title}（{p.status}）
               </p>
             ))
           }
         </div>
-        <p class="note">* 為通訊作者。粗體為 EMO-LAB 成員。</p>
       </div>
     </section>
 
     <section class="section" id="honors">
       <div class="wrap">
         <div class="section-head">
-          <h2 class="det" data-count={`${honors.length} 項`}>共同榮譽</h2>
-          <p>團隊一起拿下的競賽、發明展與論文獎項。</p>
+          <h2 class="det">榮譽</h2>
         </div>
         {
           honorYears.map((y) => (
@@ -143,7 +170,7 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
     <section class="section" id="team">
       <div class="wrap">
         <div class="section-head">
-          <h2 class="det" data-count={`${members.length} 人`}>成員</h2>
+          <h2 class="det">成員</h2>
         </div>
         <ul class="team">
           {
@@ -157,7 +184,7 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
                     {m.zh && <span class="en">{m.en}（{m.nick}）</span>}
                   </h3>
                   {m.title && <p class="title">{m.title}</p>}
-                  {m.affiliation && <p class="aff">{m.affiliation}</p>}
+
                   {m.bio && <p class="bio">{m.bio}</p>}
                   {m.links.length > 0 && (
                     <ul class="links">
@@ -178,41 +205,10 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
       </div>
     </section>
 
-    <section class="section" id="sites">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 class="det" data-count={`${labSites.length} 個`}>實驗室網站</h2>
-          <p>EMO-LAB 部署在 Cloudflare 上的其他專案。</p>
-        </div>
-        <ul class="sites">
-          {
-            labSites.map((s) => (
-              <li>
-                {s.url ? (
-                  <a href={s.url} target="_blank" rel="noopener">
-                    <h3>{s.name}</h3>
-                    <p>{s.description}</p>
-                    <code>{new URL(s.url).host}</code>
-                  </a>
-                ) : (
-                  <div class="pending">
-                    <h3>{s.name}</h3>
-                    <p>{s.description}</p>
-                    <code>{s.id}・網址待設定</code>
-                  </div>
-                )}
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
-
     <section class="section" id="contact">
       <div class="wrap contact">
         <div class="section-head">
           <h2 class="det">聯絡</h2>
-          <p>歡迎研究交流、合作與原型開發討論。</p>
         </div>
         <ul>
           {
@@ -238,7 +234,6 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
 
   <footer class="wrap foot">
     <p>© {new Date().getFullYear()} EMO-LAB</p>
-    <p>內容整理自 yucheng208.net 與 roy.emo-lab.com。</p>
   </footer>
 </Base>
 
@@ -277,7 +272,7 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
 
   .hero {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: 1fr 1.1fr;
     align-items: center;
     gap: 2rem 4rem;
     padding-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 8vw, 6rem);
@@ -293,11 +288,6 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
     margin-top: 1.5rem;
     font-size: var(--step-1);
     max-width: 32em;
-  }
-
-  .where {
-    margin-top: 1rem;
-    color: var(--muted);
   }
 
   .cta {
@@ -322,6 +312,43 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
 
   .btn:hover {
     border-color: var(--signal);
+  }
+
+  .hero-photo {
+    position: relative;
+    margin: 2rem 0 0;
+    border: 3px solid var(--signal);
+  }
+
+  .hero-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .hero-photo .tag {
+    position: absolute;
+    left: -3px;
+    top: -2rem;
+    padding: 0.2rem 0.75rem;
+    background: var(--signal);
+    color: var(--signal-ink);
+    font-weight: 700;
+    font-size: var(--step--1);
+  }
+
+  .photos {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+
+  .photos img {
+    width: 100%;
+    height: clamp(14rem, 30vw, 22rem);
+    object-fit: cover;
   }
 
   .themes {
@@ -413,12 +440,6 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
     margin-bottom: 0.5rem;
   }
 
-  .note {
-    margin-top: 1.5rem;
-    font-size: var(--step--1);
-    color: var(--muted);
-  }
-
   .year {
     display: grid;
     grid-template-columns: 6rem 1fr;
@@ -477,6 +498,7 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
   .member img {
     width: 96px;
     height: 96px;
+    object-fit: cover;
     border-radius: 50%;
     border: 3px solid var(--bone);
   }
@@ -508,10 +530,6 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
     font-weight: 600;
   }
 
-  .aff {
-    color: var(--muted);
-  }
-
   .bio {
     margin-top: 0.75rem;
     max-width: 36em;
@@ -537,46 +555,65 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
     margin-left: 16px;
   }
 
-  .sites {
+  .products {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 2rem;
   }
 
-  .sites a,
-  .sites .pending {
+  .products a {
     display: grid;
-    gap: 0.5rem;
     height: 100%;
-    padding: 1.5rem;
     background: var(--surface);
     border: 2px solid var(--line);
     text-decoration: none;
+    overflow: hidden;
   }
 
-  .sites a:hover {
+  .products a:hover,
+  .products a:focus-visible {
     border-color: var(--signal);
   }
 
-  .sites h3 {
+  .products img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    border-bottom: 2px solid var(--line);
+  }
+
+  .p-body {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
+
+  .p-body h3 {
     font-size: var(--step-1);
   }
 
-  .sites p {
+  .p-tag {
+    font-weight: 600;
+    color: var(--bone);
+  }
+
+  .p-body p:not(.p-tag) {
     color: var(--muted);
   }
 
-  .sites code {
-    font-size: var(--step--1);
-    color: var(--bone);
-    word-break: break-all;
-  }
-
-  .pending {
-    border-style: dashed !important;
+  .go {
+    margin-top: 0.5rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--bone);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
   }
 
   .contact ul {
@@ -621,8 +658,8 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
       grid-template-columns: 1fr;
     }
 
-    .hero :global(.hand) {
-      max-width: 20rem;
+    .photos {
+      grid-template-columns: 1fr;
     }
 
     .year {
