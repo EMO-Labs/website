@@ -7,6 +7,7 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const isHome = Astro.url.pathname === "/";
 ---
 
 <!doctype html>
@@ -15,6 +16,8 @@ const { title, description } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    {isHome && <meta name="google-adsense-account" content="ca-pub-5740978092727996" />}
+    {isHome && <link rel="canonical" href="https://emo-lab.com/" />}
     <meta name="theme-color" content="#18212c" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
