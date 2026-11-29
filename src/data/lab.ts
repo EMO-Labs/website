@@ -26,7 +26,7 @@ export const members: Member[] = [
     title: '研究者・大學講師・博士生',
     affiliation: '國立清華大學 資訊工程 博士班',
     bio: '研究應用 AI、大型語言模型（Large Language Model, LLM）、電腦視覺、資訊安全與物聯網，同時擔任大學講師，把研究做成真正幫得上忙的系統。',
-    avatar: 'https://avatars.githubusercontent.com/u/45489725?v=4',
+    avatar: '/images/team/ryan.webp',
     email: 'yucheng208[AT]outlook.com',
     links: [
       { label: '個人網站', href: 'https://www.yucheng208.net/' },
@@ -44,7 +44,7 @@ export const members: Member[] = [
     title: '研究者・發明者・工程師',
     affiliation: '國立臺北科技大學 人工智慧科技碩士學位學程',
     bio: '從電腦視覺、AI 與嵌入式系統出發，把研究問題做成可測試、可展示的原型：手語拼字、工廠安全辨識、智慧釣竿與捷運旅客服務。',
-    avatar: 'https://avatars.githubusercontent.com/u/98673872?v=4',
+    avatar: '/images/team/roy.webp',
     email: 'lyc@mail.emo-lab.com',
     links: [
       { label: '個人網站', href: 'https://roy.emo-lab.com/zho/' },
@@ -66,12 +66,23 @@ export const members: Member[] = [
   },
 ];
 
-// 兩人共同的研究主題（兩站的技能／研究方向交集）
+// 兩人共同的研究主題（兩站的技能／研究方向交集），圖片為 EMO Lab 品牌素材 v1
 export const themes = [
-  { name: '手語辨識與轉譯', detail: '以 YOLO 與骨架關鍵點做多人即時手語拼字，結合語意理解跨語言轉譯。' },
-  { name: '電腦視覺', detail: '物件偵測、姿態估計（Pose Estimation），應用於工廠與校園安全。' },
-  { name: '多模態 AI 與 LLM', detail: '語音、視覺與語言模型整合，用於無人機控制與法律檢索。' },
-  { name: '物聯網與嵌入式', detail: 'ESP32、感測器與邊緣運算，從原型到發明展作品。' },
+  {
+    name: '電腦視覺與手語辨識',
+    detail: '以 YOLO 與骨架關鍵點做多人即時手語拼字，也用姿態估計守護工廠與校園安全。',
+    image: '/images/research/research-computer-vision.webp',
+  },
+  {
+    name: '多模態 AI 與 LLM',
+    detail: '整合語音、視覺與大型語言模型，應用在法律檢索與旅客服務。',
+    image: '/images/research/research-ai.webp',
+  },
+  {
+    name: '無人機與嵌入式系統',
+    detail: '邊緣 AI 無人機自主導航，加上 ESP32 與感測器，把原型帶進真實場域。',
+    image: '/images/research/research-drone-autonomy.webp',
+  },
 ];
 
 export type Paper = {

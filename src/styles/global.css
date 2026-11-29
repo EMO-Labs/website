@@ -1,38 +1,43 @@
 :root {
-  --paper: #edf2f7;
-  --paper-2: #e1e8f1;
-  --surface: #f8fafc;
-  --ink: #14204a;
-  --muted: #4f5b7a;
-  --line: #c9d3e1;
-  --bone: #2f7d6d;
-  --signal: #f5c518;
-  --signal-ink: #14204a;
+  /* EMO Lab 品牌配色：陶瓷白、墨藍、薄荷綠、琥珀黃 */
+  --paper: #f7f3e9;
+  --hero-bg: #fcf2e6;
+  --surface: #fffdf8;
+  --ink: #18212c;
+  --muted: #56606d;
+  --line: #e3dccc;
+  --bone: #23887a;
+  --mint: #51c5b4;
+  --signal: #f5c66b;
+  --signal-ink: #18212c;
 
   --font-latin: 'Familjen Grotesk', system-ui, sans-serif;
   --font-cjk: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
   --font: var(--font-latin), var(--font-cjk);
 
-  --step--1: 0.875rem;
-  --step-0: 1rem;
-  --step-1: 1.25rem;
-  --step-2: 1.563rem;
-  --step-3: 2.441rem;
+  --step--1: 1rem;
+  --step-0: 1.125rem;
+  --step-1: 1.375rem;
+  --step-2: 1.75rem;
+  --step-3: 2.25rem;
   --step-4: clamp(3rem, 9vw, 6.5rem);
 
+  /* 斜切角：取自 Field Window 標誌的切角輪廓 */
+  --chamfer: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  --chamfer-sm: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+
   --gutter: clamp(1rem, 4vw, 3rem);
-  --max: 72rem;
+  --max: 76rem;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #0f1733;
-    --paper-2: #16204a;
-    --surface: #1a2552;
-    --ink: #e8eef8;
-    --muted: #a7b3cf;
-    --line: #2d3a6b;
-    --bone: #5cc8b2;
+    --paper: #18212c;
+    --surface: #212c39;
+    --ink: #f7f3e9;
+    --muted: #aeb8c4;
+    --line: #2e3b4a;
+    --bone: #51c5b4;
   }
 }
 
@@ -147,19 +152,168 @@ p {
 }
 
 .section {
-  padding-block: clamp(3.5rem, 8vw, 6rem);
+  padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
   border-top: 1px solid var(--line);
 }
 
 .section-head {
   display: grid;
   gap: 1rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.5rem;
   max-width: 44rem;
 }
 
 .section-head p {
   color: var(--muted);
+}
+
+/* 按鈕：斜切角＋小墨的一對眼睛（薄荷綠、琥珀黃），滑過時眨眼 */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.35rem;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  clip-path: var(--chamfer);
+  transition: transform 0.15s ease;
+}
+
+.btn.small {
+  padding: 0.45rem 0.9rem;
+  gap: 0.45rem;
+  clip-path: var(--chamfer-sm);
+}
+
+.btn.ghost {
+  background: var(--ink);
+  color: var(--ink);
+}
+
+.btn.ghost::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  background: var(--btn-fill, var(--paper));
+  clip-path: var(--chamfer);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.eyes {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.eyes i {
+  width: 8px;
+  height: 8px;
+  background: var(--mint);
+}
+
+.eyes i + i {
+  background: var(--signal);
+}
+
+.small .eyes i {
+  width: 6px;
+  height: 6px;
+}
+
+.btn:hover .eyes i,
+.btn:focus-visible .eyes i {
+  animation: blink 0.5s ease-in-out;
+}
+
+@keyframes blink {
+  40%,
+  60% {
+    transform: scaleY(0.15);
+  }
+}
+
+/* 篩選標籤 */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface);
+  border: 0;
+  box-shadow: inset 0 0 0 2px var(--line);
+  clip-path: var(--chamfer-sm);
+  cursor: pointer;
+}
+
+.chip .n {
+  font-size: 0.8em;
+  color: var(--muted);
+}
+
+.chip:hover {
+  box-shadow: inset 0 0 0 2px var(--mint);
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: none;
+}
+
+.chip[aria-pressed='true'] .n {
+  color: var(--signal);
+}
+
+/* 卡片：滑過或聚焦時出現偵測框四角，呼應標誌的視窗與電腦視覺 */
+.frame {
+  position: relative;
+}
+
+.frame::after {
+  --c: var(--mint);
+  --len: 22px;
+  content: '';
+  position: absolute;
+  inset: -14px;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--len) 3px,
+    linear-gradient(var(--c), var(--c)) top left / 3px var(--len),
+    linear-gradient(var(--c), var(--c)) top right / var(--len) 3px,
+    linear-gradient(var(--c), var(--c)) top right / 3px var(--len),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--len) 3px,
+    linear-gradient(var(--c), var(--c)) bottom left / 3px var(--len),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--len) 3px,
+    linear-gradient(var(--c), var(--c)) bottom right / 3px var(--len);
+  background-repeat: no-repeat;
+  transition:
+    opacity 0.2s ease,
+    inset 0.2s ease;
+}
+
+.frame:hover::after,
+.frame:focus-visible::after,
+.frame:focus-within::after {
+  opacity: 1;
+  inset: -8px;
 }
 
 @media (prefers-reduced-motion: reduce) {
