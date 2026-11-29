@@ -1,7 +1,7 @@
 {
-  // Cloudflare Workers（靜態資產）部署設定；沿用帳號中既有的 emo-lab-website Worker 名稱
+  // Cloudflare Workers（靜態資產）部署設定；對應 Cloudflare 上連結此 repo 的 website Worker
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "emo-lab-website",
+  "name": "website",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",

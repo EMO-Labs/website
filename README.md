@@ -20,7 +20,7 @@ npm run build    # 輸出到 dist/
 
 ## 部署到 Cloudflare
 
-`wrangler.jsonc` 使用帳號中既有的 Worker 名稱 `emo-lab-website`。
+`wrangler.jsonc` 使用帳號中既有的 Worker 名稱 `website`。
 
 ```bash
 npx wrangler login
