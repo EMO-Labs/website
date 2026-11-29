@@ -8,6 +8,20 @@ const splitAuthors = (s: string) =>
   s.split(', ').map((a) => ({ name: a, member: memberNames.includes(a.replace('*', '')) }));
 
 const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
+
+// 榮譽分類：讓訪客一鍵篩出金牌、名次與論文獎
+const honorCat = (award: string) =>
+  /金牌|鈦金/.test(award) ? 'gold' : /第\s*[一二三1-3]\s*名|亞軍|冠軍/.test(award) ? 'rank' : /論文/.test(award) ? 'paper' : 'other';
+const honorFilters = [
+  { id: 'all', label: '全部' },
+  { id: 'gold', label: '金牌級' },
+  { id: 'rank', label: '前三名' },
+  { id: 'paper', label: '論文獎' },
+  { id: 'other', label: '其他' },
+].map((f) => ({
+  ...f,
+  count: f.id === 'all' ? honors.length : honors.filter((h) => honorCat(h.award) === f.id).length,
+}));
 ---
 
 <Base
@@ -37,8 +51,8 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
             我們用電腦視覺讀懂手勢，把研究做成看得見、摸得到的原型：從即時手語拼字、多模態無人機，到每天都用得到的 Mac 工具。
           </p>
           <div class="cta">
-            <a class="btn primary" href="#products">看我們的產品</a>
-            <a class="btn" href="#contact">聯絡我們</a>
+            <a class="btn primary" href="#products"><span class="eyes" aria-hidden="true"><i></i><i></i></span>看我們的產品</a>
+            <a class="btn ghost" href="#contact">聯絡我們</a>
           </div>
         </div>
       </div>
@@ -56,8 +70,10 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
         <ul class="themes">
           {
             themes.map((t) => (
-              <li>
-                <img src={t.image} alt="" width="724" height="724" loading="lazy" />
+              <li class="frame">
+                <div class="scan">
+                  <img src={t.image} alt="" width="724" height="724" loading="lazy" />
+                </div>
                 <h3>{t.name}</h3>
                 <p>{t.detail}</p>
               </li>
@@ -76,14 +92,14 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
         <ul class="products">
           {
             products.map((p) => (
-              <li>
+              <li class="frame">
                 <a href={p.url} target="_blank" rel="noopener">
                   <img src={p.image} alt={`${p.name} 網站畫面`} width="960" height="600" loading="lazy" />
                   <div class="p-body">
                     <h3>{p.name}</h3>
                     <p class="p-tag">{p.tagline}</p>
                     <p>{p.description}</p>
-                    <span class="go">前往網站</span>
+                    <span class="btn small go"><span class="eyes" aria-hidden="true"><i></i><i></i></span>前往網站</span>
                   </div>
                 </a>
               </li>
@@ -102,7 +118,7 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
         <ol class="papers">
           {
             papers.map((p) => (
-              <li>
+              <li class="frame">
                 <p class="p-meta">
                   <span>{p.year}</span>
                   <span>{p.type}</span>
@@ -141,6 +157,16 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
           <h2 class="det">榮譽</h2>
           <img class="sticker" src="/images/stickers/07-success.webp" alt="" width="240" height="240" loading="lazy" />
         </div>
+        <div class="filters" role="group" aria-label="篩選榮譽">
+          {
+            honorFilters.map((f) => (
+              <button type="button" class="chip" data-filter={f.id} aria-pressed={f.id === 'all' ? 'true' : 'false'}>
+                {f.label}
+                <span class="n">{f.count}</span>
+              </button>
+            ))
+          }
+        </div>
         {
           honorYears.map((y) => (
             <div class="year">
@@ -149,9 +175,9 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
                 {honors
                   .filter((h) => h.date.startsWith(y))
                   .map((h) => (
-                    <li>
+                    <li data-cat={honorCat(h.award)}>
                       <time datetime={h.date}>{h.date.slice(5).replace('-', '/')}</time>
-                      <span class="award">{h.award}</span>
+                      <span class={`award pill ${honorCat(h.award)}`}>{h.award}</span>
                       <span class="work">
                         {h.work}
                         <small>{h.event}</small>
@@ -241,6 +267,42 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
   </footer>
 </Base>
 
+<script>
+  // 榮譽篩選
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const f = chip.dataset.filter;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      document.querySelectorAll<HTMLElement>('.honors li').forEach((li) => {
+        li.hidden = f !== 'all' && li.dataset.cat !== f;
+      });
+      document.querySelectorAll<HTMLElement>('.year').forEach((y) => {
+        y.hidden = !y.querySelector('.honors li:not([hidden])');
+      });
+    }),
+  );
+
+  // 導覽列標示目前所在區段
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('nav a')].map((a) => [a.hash.slice(1), a]),
+  );
+  const spy = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.removeAttribute('aria-current'));
+        links.get(e.target.id)?.setAttribute('aria-current', 'true');
+      });
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  links.forEach((_, id) => {
+    const el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+</script>
+
 <style>
   /* 頁首與主視覺固定為品牌淺色，與主視覺圖背景一致 */
   .top,
@@ -275,8 +337,13 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
     color: #56606d;
   }
 
-  nav a:hover {
+  nav a:hover,
+  nav a[aria-current] {
     color: #18212c;
+  }
+
+  nav a[aria-current] {
+    box-shadow: inset 0 -3px 0 var(--mint);
   }
 
   .hero {
@@ -306,13 +373,18 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
     object-position: right center;
   }
 
-  .hero .btn {
-    border-color: #18212c;
+  /* 主視覺固定淺色：按鈕不跟著深色模式反轉 */
+  .hero {
+    --btn-fill: var(--hero-bg);
   }
 
-  .hero .btn.primary {
+  .hero .btn {
     background: #18212c;
     color: #f7f3e9;
+  }
+
+  .hero .btn.ghost {
+    color: #18212c;
   }
 
   .hero h1 {
@@ -332,23 +404,6 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: 2rem;
-  }
-
-  .btn {
-    display: inline-block;
-    padding: 0.7rem 1.25rem;
-    border: 2px solid var(--ink);
-    text-decoration: none;
-    font-weight: 600;
-  }
-
-  .btn.primary {
-    background: var(--ink);
-    color: var(--paper);
-  }
-
-  .btn:hover {
-    border-color: var(--signal);
   }
 
   .photos {
@@ -381,6 +436,49 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
     object-fit: cover;
     border-radius: 1.25rem;
     margin-bottom: 1.25rem;
+  }
+
+  /* 研究圖：滑過時薄荷綠掃描線掃過，呼應電腦視覺 */
+  .scan {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .scan img {
+    margin-bottom: 0;
+    border-radius: 0;
+    transition: transform 0.4s ease;
+  }
+
+  .scan::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 0 46%, rgb(81 197 180 / 0.55) 50%, transparent 54%);
+    transform: translateY(-60%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .themes li:hover .scan img {
+    transform: scale(1.04);
+  }
+
+  .themes li:hover .scan::after {
+    animation: sweep 1.1s ease-in-out;
+  }
+
+  @keyframes sweep {
+    0% {
+      opacity: 1;
+      transform: translateY(-60%);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(60%);
+    }
   }
 
   .themes h3 {
@@ -471,6 +569,47 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
   .patent h3 {
     font-size: var(--step-0);
     margin-bottom: 0.5rem;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+  }
+
+  .year[hidden],
+  .honors li[hidden] {
+    display: none;
+  }
+
+  /* 獎項標籤：金牌級最醒目，其次名次與論文獎 */
+  .pill {
+    justify-self: start;
+    padding: 0.1rem 0.6rem;
+    font-size: var(--step--1);
+    border: 2px solid transparent;
+    clip-path: var(--chamfer-sm);
+  }
+
+  .pill.gold {
+    background: var(--signal);
+    color: var(--signal-ink);
+  }
+
+  .pill.rank {
+    background: var(--mint);
+    color: #18212c;
+  }
+
+  .pill.paper {
+    border-color: var(--ink);
+  }
+
+  .pill.other {
+    font-weight: 400;
+    color: var(--muted);
+    padding-inline: 0;
   }
 
   .year {
@@ -608,7 +747,18 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
 
   .products a:hover,
   .products a:focus-visible {
-    border-color: var(--signal);
+    border-color: var(--mint);
+  }
+
+  .products a:hover .go .eyes i,
+  .products a:focus-visible .go .eyes i {
+    animation: blink 0.5s ease-in-out;
+  }
+
+  .go {
+    justify-self: start;
+    margin-top: 0.75rem;
+    font-size: var(--step--1);
   }
 
   .products img {
@@ -640,14 +790,6 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
     color: var(--muted);
   }
 
-  .go {
-    margin-top: 0.5rem;
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-color: var(--bone);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.2em;
-  }
 
   .contact ul {
     list-style: none;
