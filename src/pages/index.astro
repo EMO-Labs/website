@@ -1,0 +1,654 @@
+---
+import Base from '../layouts/Base.astro';
+import HandDetect from '../components/HandDetect.astro';
+import { members, themes, papers, patents, honors, schools } from '../data/lab';
+import { labSites } from '../data/sites';
+
+const memberNames = ['Yu-Cheng Chang', 'Yu-Cheng Lung'];
+const splitAuthors = (s: string) =>
+  s.split(', ').map((a) => ({ name: a, member: memberNames.includes(a.replace('*', '')) }));
+
+const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
+---
+
+<Base
+  title="EMO-LAB｜手語辨識、電腦視覺與 AI 原型實驗室"
+  description="EMO-LAB 是由張育丞、龍禹丞等人組成的研究團隊，專注手語辨識、電腦視覺、多模態 AI 與物聯網原型。"
+>
+  <header class="top wrap">
+    <a class="mark" href="/" aria-label="EMO-LAB 首頁">EMO-LAB</a>
+    <nav aria-label="主選單">
+      <a href="#research">研究</a>
+      <a href="#papers">論文</a>
+      <a href="#honors">榮譽</a>
+      <a href="#team">成員</a>
+      <a href="#sites">實驗室網站</a>
+      <a href="#contact">聯絡</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <div class="hero-text">
+        <h1>EMO-LAB</h1>
+        <p class="lede">
+          我們用電腦視覺讀懂手勢，把研究做成看得見、摸得到的原型：從即時手語拼字、多模態無人機，到發明展上的智慧充電樁。
+        </p>
+        <p class="where">
+          成員出身{schools.join('與')}，以臺灣臺北為基地。
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#papers">看共同論文</a>
+          <a class="btn" href="#contact">聯絡我們</a>
+        </div>
+      </div>
+      <HandDetect />
+    </section>
+
+    <section class="section" id="research">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="det" data-count={`${themes.length} 個方向`}>研究方向</h2>
+          <p>兩位核心成員的研究交集：手語、視覺與能動手做的 AI 系統。</p>
+        </div>
+        <dl class="themes">
+          {
+            themes.map((t) => (
+              <div>
+                <dt>{t.name}</dt>
+                <dd>{t.detail}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="papers">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="det" data-count={`${papers.length} 篇`}>共同論文</h2>
+          <p>張育丞與龍禹丞共同署名的研究發表，依時間由新到舊排列。</p>
+        </div>
+        <ol class="papers">
+          {
+            papers.map((p) => (
+              <li>
+                <p class="p-meta">
+                  <span>{p.year}</span>
+                  <span>{p.type}</span>
+                  {p.award && <span class="award">{p.award}</span>}
+                </p>
+                <h3>{p.title}</h3>
+                <p class="authors">
+                  {splitAuthors(p.authors).map((a, i) => (
+                    <>
+                      {i > 0 && ', '}
+                      {a.member ? <strong>{a.name}</strong> : a.name}
+                    </>
+                  ))}
+                </p>
+                <p class="venue">
+                  {p.venue}，{p.place}，{p.date}
+                </p>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="patent">
+          <h3>共同專利</h3>
+          {
+            patents.map((p) => (
+              <p>
+                <strong>{p.title}</strong>（{p.status}，{p.office}）<br />
+                <span class="authors">{p.authors}</span>
+              </p>
+            ))
+          }
+        </div>
+        <p class="note">* 為通訊作者。粗體為 EMO-LAB 成員。</p>
+      </div>
+    </section>
+
+    <section class="section" id="honors">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="det" data-count={`${honors.length} 項`}>共同榮譽</h2>
+          <p>團隊一起拿下的競賽、發明展與論文獎項。</p>
+        </div>
+        {
+          honorYears.map((y) => (
+            <div class="year">
+              <h3>{y}</h3>
+              <ul class="honors">
+                {honors
+                  .filter((h) => h.date.startsWith(y))
+                  .map((h) => (
+                    <li>
+                      <time datetime={h.date}>{h.date.slice(5).replace('-', '/')}</time>
+                      <span class="award">{h.award}</span>
+                      <span class="work">
+                        {h.work}
+                        <small>{h.event}</small>
+                      </span>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section" id="team">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="det" data-count={`${members.length} 人`}>成員</h2>
+        </div>
+        <ul class="team">
+          {
+            members.map((m) => (
+              <li class:list={['member', { minor: !m.bio }]}>
+                <img src={m.avatar} alt="" width="96" height="96" loading="lazy" />
+                <div>
+                  <p class="role">{m.role}</p>
+                  <h3>
+                    {m.zh ?? m.en}
+                    {m.zh && <span class="en">{m.en}（{m.nick}）</span>}
+                  </h3>
+                  {m.title && <p class="title">{m.title}</p>}
+                  {m.affiliation && <p class="aff">{m.affiliation}</p>}
+                  {m.bio && <p class="bio">{m.bio}</p>}
+                  {m.links.length > 0 && (
+                    <ul class="links">
+                      {m.links.map((l) => (
+                        <li>
+                          <a href={l.href} target="_blank" rel="noopener">
+                            {l.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="sites">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="det" data-count={`${labSites.length} 個`}>實驗室網站</h2>
+          <p>EMO-LAB 部署在 Cloudflare 上的其他專案。</p>
+        </div>
+        <ul class="sites">
+          {
+            labSites.map((s) => (
+              <li>
+                {s.url ? (
+                  <a href={s.url} target="_blank" rel="noopener">
+                    <h3>{s.name}</h3>
+                    <p>{s.description}</p>
+                    <code>{new URL(s.url).host}</code>
+                  </a>
+                ) : (
+                  <div class="pending">
+                    <h3>{s.name}</h3>
+                    <p>{s.description}</p>
+                    <code>{s.id}・網址待設定</code>
+                  </div>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap contact">
+        <div class="section-head">
+          <h2 class="det">聯絡</h2>
+          <p>歡迎研究交流、合作與原型開發討論。</p>
+        </div>
+        <ul>
+          {
+            members
+              .filter((m) => m.email)
+              .map((m) => (
+                <li>
+                  <span>{m.zh}</span>
+                  {m.email!.includes('[AT]') ? (
+                    <span class="mail">{m.email}</span>
+                  ) : (
+                    <a class="mail" href={`mailto:${m.email}`}>
+                      {m.email}
+                    </a>
+                  )}
+                </li>
+              ))
+          }
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>© {new Date().getFullYear()} EMO-LAB</p>
+    <p>內容整理自 yucheng208.net 與 roy.emo-lab.com。</p>
+  </footer>
+</Base>
+
+<style>
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-block: 1.25rem;
+  }
+
+  .mark {
+    font-weight: 700;
+    font-size: var(--step-1);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    font-size: var(--step--1);
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--muted);
+  }
+
+  nav a:hover {
+    color: var(--ink);
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 2rem 4rem;
+    padding-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 8vw, 6rem);
+  }
+
+  .hero h1 {
+    font-size: var(--step-4);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+
+  .lede {
+    margin-top: 1.5rem;
+    font-size: var(--step-1);
+    max-width: 32em;
+  }
+
+  .where {
+    margin-top: 1rem;
+    color: var(--muted);
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.7rem 1.25rem;
+    border: 2px solid var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .btn.primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn:hover {
+    border-color: var(--signal);
+  }
+
+  .themes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 2rem;
+    margin: 0;
+  }
+
+  .themes dt {
+    font-weight: 700;
+    font-size: var(--step-1);
+    padding-left: 0.85rem;
+    border-left: 4px solid var(--bone);
+  }
+
+  .themes dd {
+    margin: 0.5rem 0 0;
+    padding-left: calc(0.85rem + 4px);
+    color: var(--muted);
+  }
+
+  .papers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2.25rem;
+    max-width: 52rem;
+  }
+
+  .papers h3 {
+    font-size: var(--step-1);
+    margin-block: 0.35rem 0.5rem;
+  }
+
+  .p-meta {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .p-meta span + span::before {
+    content: '/';
+    margin-right: 0.5rem;
+    color: var(--line);
+  }
+
+  .award {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .p-meta .award {
+    background: var(--signal);
+    color: var(--signal-ink);
+    padding: 0 0.4rem;
+  }
+
+  .p-meta .award::before {
+    display: none;
+  }
+
+  .authors {
+    font-size: var(--step--1);
+  }
+
+  .authors strong {
+    color: var(--bone);
+  }
+
+  .venue {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .patent {
+    margin-top: 3rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--surface);
+    border-left: 4px solid var(--signal);
+    max-width: 52rem;
+  }
+
+  .patent h3 {
+    font-size: var(--step-0);
+    margin-bottom: 0.5rem;
+  }
+
+  .note {
+    margin-top: 1.5rem;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .year {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .year > h3 {
+    font-size: var(--step-2);
+    color: var(--bone);
+  }
+
+  .honors {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .honors li {
+    display: grid;
+    grid-template-columns: 3.5rem 8rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+  }
+
+  .honors time {
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .work small {
+    display: block;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .team {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 3rem;
+  }
+
+  .member {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 1.5rem;
+    max-width: 48rem;
+  }
+
+  .member img {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 3px solid var(--bone);
+  }
+
+  .member h3 {
+    font-size: var(--step-2);
+  }
+
+  .member .en {
+    display: block;
+    font-size: var(--step-0);
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+
+  .role {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--signal);
+    color: var(--signal-ink);
+    padding: 0.1rem 0.45rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .title {
+    margin-top: 0.5rem;
+    font-weight: 600;
+  }
+
+  .aff {
+    color: var(--muted);
+  }
+
+  .bio {
+    margin-top: 0.75rem;
+    max-width: 36em;
+  }
+
+  .links {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    font-size: var(--step--1);
+  }
+
+  .minor {
+    align-items: center;
+  }
+
+  .minor img {
+    width: 64px;
+    height: 64px;
+    margin-left: 16px;
+  }
+
+  .sites {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.25rem;
+  }
+
+  .sites a,
+  .sites .pending {
+    display: grid;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 2px solid var(--line);
+    text-decoration: none;
+  }
+
+  .sites a:hover {
+    border-color: var(--signal);
+  }
+
+  .sites h3 {
+    font-size: var(--step-1);
+  }
+
+  .sites p {
+    color: var(--muted);
+  }
+
+  .sites code {
+    font-size: var(--step--1);
+    color: var(--bone);
+    word-break: break-all;
+  }
+
+  .pending {
+    border-style: dashed !important;
+  }
+
+  .contact ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .contact li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    align-items: baseline;
+  }
+
+  .contact li > span:first-child {
+    min-width: 4rem;
+    color: var(--muted);
+  }
+
+  .mail {
+    font-size: var(--step-1);
+    font-weight: 600;
+    word-break: break-all;
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 2rem 3rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  @media (max-width: 760px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+
+    .hero :global(.hand) {
+      max-width: 20rem;
+    }
+
+    .year {
+      grid-template-columns: 1fr;
+    }
+
+    .honors li {
+      grid-template-columns: 3.25rem 1fr;
+    }
+
+    .honors .work {
+      grid-column: 2;
+    }
+
+    .member {
+      grid-template-columns: 64px 1fr;
+      gap: 1rem;
+    }
+
+    .member img {
+      width: 64px;
+      height: 64px;
+    }
+
+    .minor img {
+      margin-left: 0;
+    }
+  }
+</style>
