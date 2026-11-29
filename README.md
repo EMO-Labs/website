@@ -8,7 +8,7 @@
 
 - `src/data/lab.ts`：成員、研究方向、共同論文、共同專利、共同榮譽
 - `src/data/products.ts`：產品（Fan Control、Container Desk、解碼你的名字）
-- `public/images/`：團隊照片與產品截圖
+- `public/images/`：品牌素材（logo、主視覺、研究圖、小墨貼圖）、團隊照片與產品截圖
 
 ## 開發
 

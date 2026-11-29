@@ -1,13 +1,15 @@
 :root {
-  --paper: #edf2f7;
-  --paper-2: #e1e8f1;
-  --surface: #f8fafc;
-  --ink: #14204a;
-  --muted: #4f5b7a;
-  --line: #c9d3e1;
-  --bone: #2f7d6d;
-  --signal: #f5c518;
-  --signal-ink: #14204a;
+  /* EMO Lab 品牌配色：陶瓷白、墨藍、薄荷綠、琥珀黃 */
+  --paper: #f7f3e9;
+  --hero-bg: #fcf2e6;
+  --surface: #fffdf8;
+  --ink: #18212c;
+  --muted: #56606d;
+  --line: #e3dccc;
+  --bone: #23887a;
+  --mint: #51c5b4;
+  --signal: #f5c66b;
+  --signal-ink: #18212c;
 
   --font-latin: 'Familjen Grotesk', system-ui, sans-serif;
   --font-cjk: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
@@ -26,13 +28,12 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #0f1733;
-    --paper-2: #16204a;
-    --surface: #1a2552;
-    --ink: #e8eef8;
-    --muted: #a7b3cf;
-    --line: #2d3a6b;
-    --bone: #5cc8b2;
+    --paper: #18212c;
+    --surface: #212c39;
+    --ink: #f7f3e9;
+    --muted: #aeb8c4;
+    --line: #2e3b4a;
+    --bone: #51c5b4;
   }
 }
 

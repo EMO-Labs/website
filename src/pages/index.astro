@@ -14,8 +14,9 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
   title="EMO-LAB｜手語辨識、電腦視覺與 AI 原型實驗室"
   description="EMO-LAB 是由張育丞、龍禹丞等人組成的研究團隊，專注手語辨識、電腦視覺、多模態 AI 與物聯網原型。"
 >
-  <header class="top wrap">
-    <a class="mark" href="/" aria-label="EMO-LAB 首頁">EMO-LAB</a>
+  <header class="top">
+    <div class="wrap top-inner">
+    <a class="mark" href="/"><img src="/images/brand/logo.svg" alt="EMO Lab 首頁" width="150" height="41" /></a>
     <nav aria-label="主選單">
       <a href="#products">產品</a>
       <a href="#research">研究</a>
@@ -24,30 +25,27 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
       <a href="#team">成員</a>
       <a href="#contact">聯絡</a>
     </nav>
+    </div>
   </header>
 
   <main id="main">
-    <section class="hero wrap">
-      <div class="hero-text">
-        <h1>EMO-LAB</h1>
-        <p class="lede">
-          我們用電腦視覺讀懂手勢，把研究做成看得見、摸得到的原型：從即時手語拼字、多模態無人機，到發明展上的智慧充電樁。
-        </p>
-        <div class="cta">
-          <a class="btn primary" href="#products">看我們的產品</a>
-          <a class="btn" href="#contact">聯絡我們</a>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-text">
+          <h1>EMO-LAB</h1>
+          <p class="lede">
+            我們用電腦視覺讀懂手勢，把研究做成看得見、摸得到的原型：從即時手語拼字、多模態無人機，到每天都用得到的 Mac 工具。
+          </p>
+          <div class="cta">
+            <a class="btn primary" href="#products">看我們的產品</a>
+            <a class="btn" href="#contact">聯絡我們</a>
+          </div>
         </div>
       </div>
-      <figure class="hero-photo">
-        <img
-          src="/images/team/team-taipei.webp"
-          alt="EMO-LAB 團隊成員在台北的合照"
-          width="1400"
-          height="779"
-          fetchpriority="high"
-        />
-        <span class="tag" aria-hidden="true">EMO-LAB</span>
-      </figure>
+      <picture class="hero-art">
+        <source media="(max-width: 760px)" srcset="/images/brand/hero-mobile.webp" width="912" height="941" />
+        <img src="/images/brand/hero-desktop.webp" alt="" width="1672" height="941" fetchpriority="high" />
+      </picture>
     </section>
 
     <section class="section" id="research">
@@ -55,20 +53,17 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
         <div class="section-head">
           <h2 class="det">研究方向</h2>
         </div>
-        <dl class="themes">
+        <ul class="themes">
           {
             themes.map((t) => (
-              <div>
-                <dt>{t.name}</dt>
-                <dd>{t.detail}</dd>
-              </div>
+              <li>
+                <img src={t.image} alt="" width="724" height="724" loading="lazy" />
+                <h3>{t.name}</h3>
+                <p>{t.detail}</p>
+              </li>
             ))
           }
-        </dl>
-        <div class="photos">
-          <img src="/images/team/e-event.webp" alt="團隊成員在 2025 E 化系統創意應用競賽現場" width="800" height="1200" loading="lazy" />
-          <img src="/images/team/tanet.webp" alt="張育丞在 TANET & ICS 2026 研討會發表" width="1000" height="750" loading="lazy" />
-        </div>
+        </ul>
       </div>
     </section>
 
@@ -76,6 +71,7 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
       <div class="wrap">
         <div class="section-head">
           <h2 class="det">我們的產品</h2>
+          <img class="sticker" src="/images/stickers/04-coding.webp" alt="" width="240" height="240" loading="lazy" />
         </div>
         <ul class="products">
           {
@@ -101,6 +97,7 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
       <div class="wrap">
         <div class="section-head">
           <h2 class="det">論文</h2>
+          <img class="sticker" src="/images/stickers/02-thinking.webp" alt="" width="240" height="240" loading="lazy" />
         </div>
         <ol class="papers">
           {
@@ -142,6 +139,7 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
       <div class="wrap">
         <div class="section-head">
           <h2 class="det">榮譽</h2>
+          <img class="sticker" src="/images/stickers/07-success.webp" alt="" width="240" height="240" loading="lazy" />
         </div>
         {
           honorYears.map((y) => (
@@ -202,6 +200,11 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
             ))
           }
         </ul>
+        <div class="photos">
+          <img class="wide" src="/images/team/team-taipei.webp" alt="EMO-LAB 團隊成員在台北的合照" width="1400" height="779" loading="lazy" />
+          <img src="/images/team/e-event.webp" alt="團隊成員在 2025 E 化系統創意應用競賽現場" width="800" height="1200" loading="lazy" />
+          <img src="/images/team/tanet.webp" alt="張育丞在 TANET & ICS 2026 研討會發表" width="1000" height="750" loading="lazy" />
+        </div>
       </div>
     </section>
 
@@ -209,6 +212,7 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
       <div class="wrap contact">
         <div class="section-head">
           <h2 class="det">聯絡</h2>
+          <img class="sticker" src="/images/stickers/01-hello.webp" alt="" width="240" height="240" loading="lazy" />
         </div>
         <ul>
           {
@@ -238,7 +242,14 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
 </Base>
 
 <style>
-  .top {
+  /* 頁首與主視覺固定為品牌淺色，與主視覺圖背景一致 */
+  .top,
+  .hero {
+    background: var(--hero-bg);
+    color: #18212c;
+  }
+
+  .top-inner {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -247,11 +258,9 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
     padding-block: 1.25rem;
   }
 
-  .mark {
-    font-weight: 700;
-    font-size: var(--step-1);
-    text-decoration: none;
-    letter-spacing: 0.02em;
+  .mark img {
+    height: 2.25rem;
+    width: auto;
   }
 
   nav {
@@ -263,19 +272,47 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
 
   nav a {
     text-decoration: none;
-    color: var(--muted);
+    color: #56606d;
   }
 
   nav a:hover {
-    color: var(--ink);
+    color: #18212c;
   }
 
   .hero {
-    display: grid;
-    grid-template-columns: 1fr 1.1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    min-height: clamp(28rem, 52vw, 40rem);
+    display: flex;
     align-items: center;
-    gap: 2rem 4rem;
-    padding-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 8vw, 6rem);
+    padding-block: 2rem 4rem;
+  }
+
+  .hero-text {
+    max-width: 30rem;
+  }
+
+  .hero-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+
+  .hero .btn {
+    border-color: #18212c;
+  }
+
+  .hero .btn.primary {
+    background: #18212c;
+    color: #f7f3e9;
   }
 
   .hero h1 {
@@ -314,61 +351,57 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
     border-color: var(--signal);
   }
 
-  .hero-photo {
-    position: relative;
-    margin: 2rem 0 0;
-    border: 3px solid var(--signal);
-  }
-
-  .hero-photo img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-  }
-
-  .hero-photo .tag {
-    position: absolute;
-    left: -3px;
-    top: -2rem;
-    padding: 0.2rem 0.75rem;
-    background: var(--signal);
-    color: var(--signal-ink);
-    font-weight: 700;
-    font-size: var(--step--1);
-  }
-
   .photos {
     display: grid;
-    grid-template-columns: 2fr 3fr;
-    gap: 1.25rem;
-    margin-top: 3rem;
+    grid-template-columns: 2fr 1fr 1.4fr;
+    gap: 1rem;
+    margin-top: 3.5rem;
   }
 
   .photos img {
     width: 100%;
-    height: clamp(14rem, 30vw, 22rem);
+    height: clamp(12rem, 24vw, 18rem);
     object-fit: cover;
+    border-radius: 1rem;
   }
 
   .themes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: 2rem;
+    list-style: none;
     margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 2rem;
   }
 
-  .themes dt {
-    font-weight: 700;
+  .themes img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .themes h3 {
     font-size: var(--step-1);
-    padding-left: 0.85rem;
-    border-left: 4px solid var(--bone);
   }
 
-  .themes dd {
-    margin: 0.5rem 0 0;
-    padding-left: calc(0.85rem + 4px);
+  .themes p {
+    margin-top: 0.5rem;
     color: var(--muted);
+  }
+
+  /* 區段標題旁的小墨貼圖（裝飾） */
+  .section-head:has(.sticker) {
+    max-width: none;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .sticker {
+    width: clamp(4.5rem, 10vw, 7rem);
+    height: auto;
   }
 
   .papers {
@@ -654,12 +687,22 @@ const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
   }
 
   @media (max-width: 760px) {
-    .hero {
-      grid-template-columns: 1fr;
+    .hero-inner {
+      min-height: 0;
+      padding-block: 1.5rem 0;
+    }
+
+    .hero-art img {
+      position: static;
+      height: auto;
     }
 
     .photos {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .photos .wide {
+      grid-column: 1 / -1;
     }
 
     .year {
