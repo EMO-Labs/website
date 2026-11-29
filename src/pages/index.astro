@@ -96,7 +96,7 @@ const honorFilters = [
       <div class="wrap">
         <div class="section-head">
           <h2 class="det">我們的作品</h2>
-          <img class="sticker" src="/images/stickers/04-coding.webp" alt="" width="240" height="240" loading="lazy" />
+          <img class="sticker" data-anim="type" src="/images/stickers/04-coding.webp" alt="" width="240" height="240" loading="lazy" />
         </div>
         <ul class="products">
           {
@@ -122,7 +122,7 @@ const honorFilters = [
       <div class="wrap">
         <div class="section-head">
           <h2 class="det">論文</h2>
-          <img class="sticker" src="/images/stickers/02-thinking.webp" alt="" width="240" height="240" loading="lazy" />
+          <img class="sticker" data-anim="tilt" src="/images/stickers/02-thinking.webp" alt="" width="240" height="240" loading="lazy" />
         </div>
         <ol class="papers">
           {
@@ -164,7 +164,7 @@ const honorFilters = [
       <div class="wrap">
         <div class="section-head">
           <h2 class="det">榮譽</h2>
-          <img class="sticker" src="/images/stickers/07-success.webp" alt="" width="240" height="240" loading="lazy" />
+          <img class="sticker" data-anim="jump" src="/images/stickers/07-success.webp" alt="" width="240" height="240" loading="lazy" />
         </div>
         <div class="filters" role="group" aria-label="篩選榮譽">
           {
@@ -247,7 +247,7 @@ const honorFilters = [
       <div class="wrap contact">
         <div class="section-head">
           <h2 class="det">聯絡</h2>
-          <img class="sticker" src="/images/stickers/01-hello.webp" alt="" width="240" height="240" loading="lazy" />
+          <img class="sticker" data-anim="wave" src="/images/stickers/01-hello.webp" alt="" width="240" height="240" loading="lazy" />
         </div>
         <ul>
           {
@@ -277,6 +277,35 @@ const honorFilters = [
 </Base>
 
 <script>
+  // 小墨貼圖：進入畫面時跳出；滑過、點擊，或與同區段內容互動時做出對應動作
+  const play = (el: Element | null | undefined) => {
+    if (!el || el.classList.contains('play')) return;
+    el.classList.add('play');
+    el.addEventListener('animationend', () => el.classList.remove('play'), { once: true });
+  };
+  const stickers = document.querySelectorAll<HTMLElement>('.sticker[data-anim]');
+  const seen = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-in');
+        e.target.addEventListener('animationend', () => e.target.classList.add('done'), { once: true });
+        seen.unobserve(e.target);
+      }),
+    { threshold: 0.3 },
+  );
+  stickers.forEach((st) => {
+    seen.observe(st);
+    st.addEventListener('pointerenter', () => play(st));
+    st.addEventListener('click', () => play(st));
+    const section = st.closest('section');
+    section?.querySelectorAll('.frame, .chip').forEach((el) => {
+      el.addEventListener('pointerenter', () => play(st));
+      el.addEventListener('focusin', () => play(st));
+      el.addEventListener('click', () => play(st));
+    });
+  });
+
   // 偏好減少動態時，主視覺影片停在第一格
   const heroVideo = document.querySelector<HTMLVideoElement>('.hero-video');
   if (heroVideo && matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -516,10 +545,6 @@ const honorFilters = [
     align-items: end;
   }
 
-  .sticker {
-    width: clamp(3.5rem, 7vw, 5rem);
-    height: auto;
-  }
 
   .papers {
     list-style: none;

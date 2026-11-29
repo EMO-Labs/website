@@ -316,7 +316,126 @@ p {
   inset: -8px;
 }
 
+/* 小墨貼圖動畫：先跳出登場，之後依姿勢做出各自的動作 */
+.sticker {
+  width: clamp(3.5rem, 7vw, 5rem);
+  height: auto;
+  cursor: pointer;
+  transform-origin: 50% 90%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sticker[data-anim]:not(.is-in) {
+  opacity: 0;
+  transform: scale(0.4) translateY(30%);
+}
+
+.sticker.is-in:not(.done) {
+  animation: pop-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.sticker:hover,
+.sticker.play {
+  animation-duration: 0.9s;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: none;
+}
+
+.sticker[data-anim='wave']:hover,
+.sticker[data-anim='wave'].play {
+  animation-name: wave;
+}
+
+.sticker[data-anim='tilt']:hover,
+.sticker[data-anim='tilt'].play {
+  animation-name: tilt;
+}
+
+.sticker[data-anim='type']:hover,
+.sticker[data-anim='type'].play {
+  animation-name: type;
+}
+
+.sticker[data-anim='jump']:hover,
+.sticker[data-anim='jump'].play {
+  animation-name: jump;
+}
+
+.sticker[data-anim='droop']:hover,
+.sticker[data-anim='droop'].play {
+  animation-name: droop;
+  animation-duration: 1.4s;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4) translateY(30%);
+  }
+}
+
+@keyframes wave {
+  20% {
+    transform: rotate(-14deg);
+  }
+  40% {
+    transform: rotate(12deg);
+  }
+  60% {
+    transform: rotate(-10deg);
+  }
+  80% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes tilt {
+  30%,
+  70% {
+    transform: rotate(-12deg) translateX(-4%);
+  }
+}
+
+@keyframes type {
+  10%,
+  30%,
+  50%,
+  70% {
+    transform: translateY(-5%);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateY(2%);
+  }
+}
+
+@keyframes jump {
+  30% {
+    transform: translateY(-38%) scale(1.05, 0.95);
+  }
+  55% {
+    transform: translateY(0) scale(1.1, 0.88);
+  }
+  70% {
+    transform: translateY(-12%);
+  }
+}
+
+@keyframes droop {
+  40%,
+  70% {
+    transform: translateY(8%) scale(1.04, 0.9);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .sticker[data-anim]:not(.is-in) {
+    opacity: 1;
+    transform: none;
+  }
+
   html {
     scroll-behavior: auto;
   }
