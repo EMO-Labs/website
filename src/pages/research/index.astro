@@ -1,0 +1,38 @@
+---
+import Page from '../../layouts/Page.astro';
+import { research } from '../../data/research';
+---
+
+<Page
+  title="研究方向｜EMO-LAB"
+  description="EMO-LAB 的三條研究主線：電腦視覺與手語辨識、多模態 AI 與大型語言模型、無人機與嵌入式系統。"
+  heading="研究方向"
+  lede="我們的研究從一個問題開始：這件事能不能做成一個真的能測試、能展示的系統？以下三條主線，是我們目前投入最多的方向。"
+>
+  <ul class="cards">
+    {
+      research.map((r) => (
+        <li>
+          <a href={`/research/${r.slug}/`}>
+            <img src={r.image} alt="" width="720" height="720" loading="lazy" />
+            <div class="c-body">
+              <h2>{r.name}</h2>
+              <p>{r.summary}</p>
+              <span class="more">閱讀研究內容 →</span>
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="prose" style="margin-top: 3rem">
+    <h2>我們怎麼做研究</h2>
+    <p>
+      EMO-LAB 的成員來自資訊工程、人工智慧與物聯網背景。我們習慣把研究問題拆成能動手驗證的原型：先做出能跑的版本，帶到競賽、研討會與真實場域接受檢驗，再把學到的東西寫成論文、申請專利，或整理成大家可以直接使用的作品。
+    </p>
+    <p>
+      每個研究頁都會說明我們想解決的問題、採用的方法、目前的成果與限制，並附上相關的論文與獎項。沒有公開數據的部分，我們不會寫出來。
+    </p>
+  </div>
+</Page>

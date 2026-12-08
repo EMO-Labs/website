@@ -1,0 +1,60 @@
+---
+import { nav, updated } from '../data/site';
+---
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <p class="foot-name">EMO-LAB</p>
+      <p>手語辨識、電腦視覺、多模態 AI 與嵌入式原型的研究團隊。</p>
+    </div>
+    <nav aria-label="頁尾選單">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><a href="/privacy/">隱私權政策</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap foot-small">
+    <p>© {new Date().getFullYear()} EMO-LAB</p>
+    <p>內容最後核對：<time datetime={updated}>{updated}</time></p>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    border-top: 1px solid var(--line);
+    font-size: var(--step--1);
+    color: var(--muted);
+    padding-block: 2.5rem 3rem;
+  }
+
+  .foot-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+  }
+
+  .foot-name {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .foot ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .foot-small {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: 1.5rem;
+  }
+</style>

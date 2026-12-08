@@ -1,0 +1,69 @@
+---
+import Page from '../layouts/Page.astro';
+import { members } from '../data/lab';
+---
+
+<Page
+  title="聯絡我們｜EMO-LAB"
+  description="與 EMO-LAB 聯絡：研究合作、作品回饋、演講與課程邀約，以及網站內容勘誤。"
+  heading="聯絡我們"
+  lede="研究合作、作品回饋、演講或課程邀約，或是發現網站上的錯誤，都歡迎直接寫信給我們。"
+>
+  <div class="prose">
+    <h2>電子郵件</h2>
+    <ul class="contact">
+      {
+        members
+          .filter((m) => m.email)
+          .map((m) => (
+            <li>
+              <span>{m.zh}（{m.nick}）</span>
+              {m.email!.includes('[AT]') ? (
+                <span class="mail">{m.email}</span>
+              ) : (
+                <a class="mail" href={`mailto:${m.email}`}>
+                  {m.email}
+                </a>
+              )}
+            </li>
+          ))
+      }
+    </ul>
+    <p class="note">為避免垃圾信，部分信箱以 [AT] 取代 @，寄信時請自行替換。</p>
+
+    <h2>來信前可以先準備</h2>
+    <ul>
+      <li><strong>研究合作</strong>：想解決的問題、場域或資料的狀況，以及預計的時程。</li>
+      <li><strong>作品回饋</strong>：作品名稱、版本、你的作業系統版本，以及發生問題的步驟；若方便，附上截圖。</li>
+      <li><strong>內容勘誤</strong>：出錯的頁面網址，以及正確資訊的出處。</li>
+    </ul>
+
+    <h2>其他管道</h2>
+    <p>成員的 GitHub、Google Scholar 與 LinkedIn 連結列在<a href="/about/">關於</a>頁。各作品的問題也可以到該作品官網或 GitHub 專案回報。</p>
+  </div>
+</Page>
+
+<style>
+  .contact {
+    list-style: none;
+    padding: 0;
+  }
+
+  .contact li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    align-items: baseline;
+  }
+
+  .contact li > span:first-child {
+    min-width: 8rem;
+    color: var(--muted);
+  }
+
+  .mail {
+    font-size: var(--step-1);
+    font-weight: 600;
+    word-break: break-all;
+  }
+</style>

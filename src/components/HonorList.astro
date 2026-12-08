@@ -1,0 +1,64 @@
+---
+import type { Honor } from '../data/lab';
+
+interface Props {
+  honors: Honor[];
+}
+
+const { honors } = Astro.props;
+---
+
+<ul class="honor-list">
+  {
+    honors.map((h) => (
+      <li>
+        <time datetime={h.date}>{h.date}</time>
+        <span class="award">{h.award}</span>
+        <span class="work">
+          {h.work}
+          <small>{h.event}</small>
+        </span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .honor-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 7rem 7.5rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+  }
+
+  time {
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .award {
+    font-weight: 700;
+  }
+
+  small {
+    display: block;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  @media (max-width: 640px) {
+    li {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+  }
+</style>

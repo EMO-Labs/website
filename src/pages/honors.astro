@@ -1,0 +1,176 @@
+---
+import Page from '../layouts/Page.astro';
+import { honors } from '../data/lab';
+
+const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
+
+// 榮譽分類：讓訪客一鍵篩出金牌、名次與論文獎
+const honorCat = (award: string) =>
+  /金牌|鈦金/.test(award) ? 'gold' : /第\s*[一二三1-3]\s*名|亞軍|冠軍/.test(award) ? 'rank' : /論文/.test(award) ? 'paper' : 'other';
+const honorFilters = [
+  { id: 'all', label: '全部' },
+  { id: 'gold', label: '金牌級' },
+  { id: 'rank', label: '前三名' },
+  { id: 'paper', label: '論文獎' },
+  { id: 'other', label: '其他' },
+].map((f) => ({
+  ...f,
+  count: f.id === 'all' ? honors.length : honors.filter((h) => honorCat(h.award) === f.id).length,
+}));
+---
+
+<Page
+  title="榮譽｜EMO-LAB"
+  description="EMO-LAB 成員共同獲得的國內外發明展金牌、黑客松名次、競賽獎項與論文獎。"
+  heading="榮譽"
+  lede={`從國際發明展到黑客松，這裡列出 EMO-LAB 成員共同參與並獲獎的 ${honors.length} 個項目。獎項背後的技術內容，可以在研究方向頁找到。`}
+>
+  <div class="filters" role="group" aria-label="篩選榮譽">
+    {
+      honorFilters.map((f) => (
+        <button type="button" class="chip" data-filter={f.id} aria-pressed={f.id === 'all' ? 'true' : 'false'}>
+          {f.label}
+          <span class="n">{f.count}</span>
+        </button>
+      ))
+    }
+  </div>
+  {
+    honorYears.map((y) => (
+      <div class="year">
+        <h2>{y}</h2>
+        <ul class="honors">
+          {honors
+            .filter((h) => h.date.startsWith(y))
+            .map((h) => (
+              <li data-cat={honorCat(h.award)}>
+                <time datetime={h.date}>{h.date.slice(5).replace('-', '/')}</time>
+                <span class={`award pill ${honorCat(h.award)}`}>{h.award}</span>
+                <span class="work">
+                  {h.work}
+                  <small>{h.event}</small>
+                </span>
+              </li>
+            ))}
+        </ul>
+      </div>
+    ))
+  }
+  <div class="prose" style="margin-top: 2.5rem">
+    <p class="note">收錄原則：只列出兩位主要成員個人網站上皆有列出、且兩人同為團隊成員或指導關係的獎項；日期以 roy.emo-lab.com 為準。</p>
+    <p>想了解得獎作品用了哪些技術？請看<a href="/research/">研究方向</a>。</p>
+  </div>
+</Page>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const f = chip.dataset.filter;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      document.querySelectorAll<HTMLElement>('.honors li').forEach((li) => {
+        li.hidden = f !== 'all' && li.dataset.cat !== f;
+      });
+      document.querySelectorAll<HTMLElement>('.year').forEach((y) => {
+        y.hidden = !y.querySelector('.honors li:not([hidden])');
+      });
+    }),
+  );
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .year[hidden],
+  .honors li[hidden] {
+    display: none;
+  }
+
+  .pill {
+    justify-self: start;
+    padding: 0.1rem 0.6rem;
+    font-size: var(--step--1);
+    font-weight: 700;
+    border: 2px solid transparent;
+    clip-path: var(--chamfer-sm);
+  }
+
+  .pill.gold {
+    background: var(--signal);
+    color: var(--signal-ink);
+  }
+
+  .pill.rank {
+    background: var(--mint);
+    color: #18212c;
+  }
+
+  .pill.paper {
+    border-color: var(--ink);
+  }
+
+  .pill.other {
+    font-weight: 400;
+    color: var(--muted);
+    padding-inline: 0;
+  }
+
+  .year {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .year > h2 {
+    font-size: var(--step-2);
+    color: var(--bone);
+  }
+
+  .honors {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .honors li {
+    display: grid;
+    grid-template-columns: 4rem 9.5rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+  }
+
+  .honors time {
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .work small {
+    display: block;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  @media (max-width: 760px) {
+    .year {
+      grid-template-columns: 1fr;
+    }
+
+    .honors li {
+      grid-template-columns: 3.75rem 1fr;
+    }
+
+    .honors .work {
+      grid-column: 2;
+    }
+  }
+</style>

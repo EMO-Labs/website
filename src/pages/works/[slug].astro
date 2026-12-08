@@ -1,0 +1,77 @@
+---
+import Page from '../../layouts/Page.astro';
+import { products } from '../../data/products';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
+}
+
+const { product: p } = Astro.props;
+const others = products.filter((o) => o.slug !== p.slug);
+---
+
+<Page
+  title={`${p.name}：${p.tagline}｜EMO-LAB 作品`}
+  description={p.description}
+  heading={p.name}
+  lede={p.intro}
+  crumbs={[{ href: '/works/', label: '作品' }]}
+>
+  <article class="prose">
+    <img class="shot" src={p.image} alt={`${p.name} 網站畫面`} width="960" height="600" />
+
+    <h2>基本資訊</h2>
+    <dl class="specs">
+      {
+        p.specs.map((s) => (
+          <>
+            <dt>{s.label}</dt>
+            <dd>{s.value}</dd>
+          </>
+        ))
+      }
+    </dl>
+    <p>
+      <a class="btn" href={p.url} target="_blank" rel="noopener"><span class="eyes" aria-hidden="true"><i></i><i></i></span>前往 {p.name} 網站</a>
+    </p>
+
+    {
+      p.sections.map((s) => (
+        <>
+          <h2>{s.heading}</h2>
+          {s.paragraphs.map((t) => <p>{t}</p>)}
+          {s.bullets && (
+            <ul>
+              {s.bullets.map((b) => <li>{b}</li>)}
+            </ul>
+          )}
+        </>
+      ))
+    }
+
+    <h2>常見問題</h2>
+    {
+      p.faq.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p class="note">版本、系統需求與下載方式可能更新，請以 <a href={p.url} target="_blank" rel="noopener">{p.name} 官網</a>為準。</p>
+
+    <h2>其他作品</h2>
+    <ul>
+      {others.map((o) => <li><a href={`/works/${o.slug}/`}>{o.name}</a>：{o.description}</li>)}
+    </ul>
+  </article>
+</Page>
+
+<style>
+  .shot {
+    width: 100%;
+    height: auto;
+    border: 2px solid var(--line);
+  }
+</style>

@@ -1,13 +1,19 @@
 ---
 import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 
 interface Props {
   title: string;
   description: string;
+  /** 不輸出頁首頁尾（例如 404 頁） */
+  bare?: boolean;
+  /** 不收錄到搜尋引擎（例如 404 頁） */
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
-const isHome = Astro.url.pathname === "/";
+const { title, description, bare = false, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
@@ -16,12 +22,15 @@ const isHome = Astro.url.pathname === "/";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    {isHome && <meta name="google-adsense-account" content="ca-pub-5740978092727996" />}
-    {isHome && <link rel="canonical" href="https://emo-lab.com/" />}
+    <meta name="google-adsense-account" content="ca-pub-5740978092727996" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#18212c" />
+    <meta property="og:site_name" content="EMO-LAB" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:locale" content="zh_TW" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,9 +39,12 @@ const isHome = Astro.url.pathname === "/";
       href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
     />
     <title>{title}</title>
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">跳至主要內容</a>
+    {!bare && <SiteHeader />}
     <slot />
+    {!bare && <SiteFooter />}
   </body>
 </html>

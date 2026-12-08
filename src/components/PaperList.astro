@@ -1,0 +1,48 @@
+---
+import type { Paper } from '../data/lab';
+
+interface Props {
+  papers: Paper[];
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { papers, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const memberNames = ['Yu-Cheng Chang', 'Yu-Cheng Lung'];
+const splitAuthors = (s: string) =>
+  s.split(', ').map((a) => ({ name: a, member: memberNames.includes(a.replace('*', '')) }));
+---
+
+<ol class="pub-list">
+  {
+    papers.map((p) => (
+      <li>
+        <p class="pub-meta">
+          <span>{p.year}</span>
+          <span>{p.type}</span>
+          {p.award && <span class="award">{p.award}</span>}
+        </p>
+        <H>{p.title}</H>
+        <p class="authors">
+          {splitAuthors(p.authors).map((a, i) => (
+            <>
+              {i > 0 && ', '}
+              {a.member ? <strong>{a.name}</strong> : a.name}
+            </>
+          ))}
+        </p>
+        <p class="venue">
+          {p.venue}，{p.place}，{p.date}
+          {p.pages && <>，pp. {p.pages}</>}
+        </p>
+        {p.link && (
+          <p class="venue">
+            <a href={p.link} target="_blank" rel="noopener">
+              IEEE Xplore 論文頁面
+            </a>
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ol>

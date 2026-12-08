@@ -1,0 +1,55 @@
+---
+import Page from '../layouts/Page.astro';
+import PaperList from '../components/PaperList.astro';
+import { papers, patents } from '../data/lab';
+import { research } from '../data/research';
+
+const topicOf = (title: string) => research.find((r) => r.paperTitles.includes(title));
+---
+
+<Page
+  title="論文與專利｜EMO-LAB"
+  description="EMO-LAB 成員共同發表的研討會論文（IEEE ICCBE 2025、ICCBE 2026、WASN 2025）與專利申請。"
+  heading="論文與專利"
+  lede="以下是 EMO-LAB 成員共同完成的論文與專利。作者順序與通訊作者（*）依原始發表資料；粗體為 EMO-LAB 成員。"
+>
+  <div class="prose">
+    <PaperList papers={papers} />
+
+    <h2>每篇論文在做什麼</h2>
+    <ul>
+      {
+        papers.map((p) => {
+          const t = topicOf(p.title);
+          return (
+            <li>
+              <strong>{p.title}</strong>
+              {t ? (
+                <>
+                  ：屬於「<a href={`/research/${t.slug}/`}>{t.name}</a>」研究線，研究背景與方法說明請見該頁。
+                </>
+              ) : null}
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <h2>專利</h2>
+    <ul>
+      {
+        patents.map((p) => (
+          <li>
+            {p.title}（{p.office}，{p.status}）
+            <br />
+            <small>{p.authors}</small>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="note">
+      收錄原則：只列出 EMO-LAB 成員共同參與、且在成員個人網站上皆有列出的項目。完整個人著作請見成員的 Google Scholar 頁面（連結在<a href="/about/">關於</a>頁）。
+    </p>
+  </div>
+</Page>
