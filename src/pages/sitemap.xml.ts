@@ -2,6 +2,7 @@
 import type { APIRoute } from 'astro';
 import { research } from '../data/research';
 import { products } from '../data/products';
+import { articles } from '../data/articles';
 import { updated } from '../data/site';
 
 export const GET: APIRoute = ({ site }) => {
@@ -9,6 +10,8 @@ export const GET: APIRoute = ({ site }) => {
     '/',
     '/research/',
     ...research.map((r) => `/research/${r.slug}/`),
+    '/articles/',
+    ...articles.map((a) => `/articles/${a.slug}/`),
     '/works/',
     ...products.map((p) => `/works/${p.slug}/`),
     '/publications/',

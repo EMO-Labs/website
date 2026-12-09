@@ -1,0 +1,14 @@
+---
+import Page from '../../layouts/Page.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import { articles } from '../../data/articles';
+---
+
+<Page
+  title="技術文章｜EMO-LAB"
+  description="EMO-LAB 成員根據自己的專案原始碼撰寫的技術文章：手語辨識、MCP 與 LLM、無人機影像辨識、macOS 系統工具與容器管理。"
+  heading="技術文章"
+  lede="我們把專案裡實際寫過的程式、踩過的坑和做過的取捨整理成文章。每篇都以專案原始碼為依據，並標明目前的限制。"
+>
+  <ArticleList articles={articles} />
+</Page>

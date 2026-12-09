@@ -1,6 +1,7 @@
 // 全站導覽與頁面清單（導覽列、頁尾與 sitemap 共用）
 export const nav = [
   { href: '/research/', label: '研究' },
+  { href: '/articles/', label: '文章' },
   { href: '/works/', label: '作品' },
   { href: '/publications/', label: '論文' },
   { href: '/honors/', label: '榮譽' },

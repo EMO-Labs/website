@@ -2,6 +2,8 @@
 import Page from '../../layouts/Page.astro';
 import PaperList from '../../components/PaperList.astro';
 import HonorList from '../../components/HonorList.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import { articlesFor } from '../../data/articles';
 import { research } from '../../data/research';
 import { papers, honors } from '../../data/lab';
 
@@ -13,6 +15,7 @@ const { topic } = Astro.props;
 const related = papers.filter((p) => topic.paperTitles.includes(p.title));
 const relatedHonors = honors.filter((h) => topic.honorWorks.includes(h.work));
 const others = research.filter((r) => r.slug !== topic.slug);
+const relatedArticles = articlesFor(`/research/${topic.slug}/`);
 ---
 
 <Page
@@ -35,6 +38,15 @@ const others = research.filter((r) => r.slug !== topic.slug);
           )}
         </>
       ))
+    }
+
+    {
+      relatedArticles.length > 0 && (
+        <>
+          <h2>延伸閱讀：技術文章</h2>
+          <ArticleList articles={relatedArticles} headingLevel="h3" />
+        </>
+      )
     }
 
     <h2>名詞解釋</h2>

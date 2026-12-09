@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PaperList from '../components/PaperList.astro';
+import ArticleList from '../components/ArticleList.astro';
+import { articles } from '../data/articles';
 import { members, papers, honors, patents } from '../data/lab';
 import { research } from '../data/research';
 import { products } from '../data/products';
@@ -56,6 +58,7 @@ const highlights = honors.filter((h) => /金牌|鈦金|亞軍|第二名|最佳/.
             <a href="/honors/"><strong>{honors.length}</strong> 項共同獎項</a>
             <a href="/publications/"><strong>{patents.length}</strong> 項專利申請</a>
             <a href="/works/"><strong>{products.length}</strong> 個公開作品</a>
+            <a href="/articles/"><strong>{articles.length}</strong> 篇技術文章</a>
           </p>
         </div>
       </div>
@@ -96,6 +99,17 @@ const highlights = honors.filter((h) => /金牌|鈦金|亞軍|第二名|最佳/.
             ))
           }
         </ul>
+      </div>
+    </section>
+
+    <section class="section" id="articles">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="det">技術文章</h2>
+          <p>從專案原始碼整理的實作筆記：做法、取捨與限制。</p>
+        </div>
+        <ArticleList articles={articles.slice(0, 3)} headingLevel="h3" />
+        <p class="see-all"><a href="/articles/">全部 {articles.length} 篇文章 →</a></p>
       </div>
     </section>
 

@@ -1,6 +1,8 @@
 ---
 import Page from '../../layouts/Page.astro';
 import { products } from '../../data/products';
+import ArticleList from '../../components/ArticleList.astro';
+import { articlesFor } from '../../data/articles';
 
 export function getStaticPaths() {
   return products.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
@@ -8,6 +10,7 @@ export function getStaticPaths() {
 
 const { product: p } = Astro.props;
 const others = products.filter((o) => o.slug !== p.slug);
+const relatedArticles = articlesFor(`/works/${p.slug}/`);
 ---
 
 <Page
@@ -47,6 +50,15 @@ const others = products.filter((o) => o.slug !== p.slug);
           )}
         </>
       ))
+    }
+
+    {
+      relatedArticles.length > 0 && (
+        <>
+          <h2>延伸閱讀：技術文章</h2>
+          <ArticleList articles={relatedArticles} headingLevel="h3" />
+        </>
+      )
     }
 
     <h2>常見問題</h2>
