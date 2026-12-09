@@ -446,3 +446,280 @@ p {
     transition: none !important;
   }
 }
+
+/* ---------- 內容頁（研究、作品、論文、關於等） ---------- */
+.page {
+  padding-block: 1.5rem clamp(3rem, 6vw, 5rem);
+}
+
+.crumbs ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.crumbs li + li::before {
+  content: '›';
+  margin-right: 0.5rem;
+  color: var(--line);
+}
+
+.page-head {
+  margin-block: 1.5rem 2.5rem;
+  max-width: 48rem;
+}
+
+.page-head h1 {
+  font-size: var(--step-3);
+}
+
+.page-lede {
+  margin-top: 1rem;
+  font-size: var(--step-1);
+  color: var(--muted);
+}
+
+/* 長文排版：行寬控制在易讀範圍 */
+.prose {
+  max-width: 46rem;
+}
+
+.prose > * + * {
+  margin-top: 1.1rem;
+}
+
+.prose h2 {
+  font-size: var(--step-2);
+  margin-top: 2.75rem;
+}
+
+.prose h3 {
+  font-size: var(--step-1);
+  margin-top: 2rem;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.4rem;
+}
+
+.prose li + li {
+  margin-top: 0.4rem;
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border-left: 4px solid var(--mint);
+}
+
+.note {
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border-left: 4px solid var(--signal);
+  font-size: var(--step--1);
+}
+
+/* 名詞解釋 */
+.glossary {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.glossary div {
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.glossary dt {
+  font-weight: 700;
+}
+
+.glossary dd {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+/* 卡片清單（研究、作品索引） */
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 2rem;
+}
+
+.cards a {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  height: 100%;
+  text-decoration: none;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  overflow: hidden;
+}
+
+.cards a:hover,
+.cards a:focus-visible {
+  border-color: var(--mint);
+}
+
+.cards img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
+.cards .c-body {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1rem 1.25rem 1.4rem;
+}
+
+.cards h2,
+.cards h3 {
+  font-size: var(--step-1);
+}
+
+.cards p {
+  color: var(--muted);
+}
+
+.more {
+  font-weight: 600;
+  color: var(--bone);
+}
+
+/* 規格表 */
+.specs {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.specs dt {
+  font-weight: 700;
+}
+
+.specs dd {
+  margin: 0;
+}
+
+/* 論文條目 */
+.pub-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.75rem;
+}
+
+.pub-list h3 {
+  font-size: var(--step-1);
+  margin-block: 0.35rem 0.5rem;
+}
+
+.pub-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.pub-meta .award {
+  background: var(--signal);
+  color: var(--signal-ink);
+  padding: 0 0.4rem;
+  font-weight: 700;
+}
+
+.pub-list .authors,
+.pub-list .venue {
+  font-size: var(--step--1);
+}
+
+.pub-list .venue {
+  color: var(--muted);
+}
+
+.pub-list .authors strong {
+  color: var(--bone);
+}
+
+@media (max-width: 560px) {
+  .specs {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .specs dd + dt {
+    margin-top: 0.6rem;
+  }
+}
+
+.cards .p-tag {
+  font-weight: 600;
+  color: var(--bone);
+}
+
+.prose .pub-list {
+  padding-left: 0;
+}
+
+/* 技術文章內文：程式碼、表格 */
+.article-body pre {
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  border: 1px solid var(--line);
+}
+
+.article-body code {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.article-body :not(pre) > code {
+  padding: 0.1em 0.35em;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  word-break: break-word;
+}
+
+.article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+  display: block;
+  overflow-x: auto;
+}
+
+.article-body th,
+.article-body td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-body th {
+  background: var(--surface);
+}

@@ -1,0 +1,33 @@
+---
+// 內容頁版型：麵包屑、標題、導言，以及適合長文閱讀的排版
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  lede?: string;
+  crumbs?: { href: string; label: string }[];
+}
+
+const { title, description, heading, lede, crumbs = [] } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <main id="main" class="page">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="麵包屑">
+        <ol>
+          <li><a href="/">首頁</a></li>
+          {crumbs.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+          <li aria-current="page">{heading}</li>
+        </ol>
+      </nav>
+      <header class="page-head">
+        <h1>{heading}</h1>
+        {lede && <p class="page-lede">{lede}</p>}
+      </header>
+      <slot />
+    </div>
+  </main>
+</Base>

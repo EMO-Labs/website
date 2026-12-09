@@ -1,46 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
-import { members, themes, papers, patents, honors } from '../data/lab';
+import PaperList from '../components/PaperList.astro';
+import ArticleList from '../components/ArticleList.astro';
+import { articles } from '../data/articles';
+import { members, papers, honors, patents } from '../data/lab';
+import { research } from '../data/research';
 import { products } from '../data/products';
 
-const memberNames = ['Yu-Cheng Chang', 'Yu-Cheng Lung'];
-const splitAuthors = (s: string) =>
-  s.split(', ').map((a) => ({ name: a, member: memberNames.includes(a.replace('*', '')) }));
-
-const honorYears = [...new Set(honors.map((h) => h.date.slice(0, 4)))];
-
-// 榮譽分類：讓訪客一鍵篩出金牌、名次與論文獎
-const honorCat = (award: string) =>
-  /金牌|鈦金/.test(award) ? 'gold' : /第\s*[一二三1-3]\s*名|亞軍|冠軍/.test(award) ? 'rank' : /論文/.test(award) ? 'paper' : 'other';
-const honorFilters = [
-  { id: 'all', label: '全部' },
-  { id: 'gold', label: '金牌級' },
-  { id: 'rank', label: '前三名' },
-  { id: 'paper', label: '論文獎' },
-  { id: 'other', label: '其他' },
-].map((f) => ({
-  ...f,
-  count: f.id === 'all' ? honors.length : honors.filter((h) => honorCat(h.award) === f.id).length,
-}));
+// 首頁只放精選：金牌級與名次獎項中最近的 6 項，完整清單在 /honors/
+const highlights = honors.filter((h) => /金牌|鈦金|亞軍|第二名|最佳/.test(h.award)).slice(0, 6);
 ---
 
 <Base
   title="EMO-LAB｜手語辨識、電腦視覺與 AI 原型實驗室"
   description="EMO-LAB 是由張育丞、龍禹丞等人組成的研究團隊，專注手語辨識、電腦視覺、多模態 AI 與物聯網原型。"
 >
-  <header class="top">
-    <div class="wrap top-inner">
-    <a class="mark" href="/"><img src="/images/brand/logo.svg" alt="EMO Lab 首頁" width="150" height="41" /></a>
-    <nav aria-label="主選單">
-      <a href="#products">作品</a>
-      <a href="#research">研究</a>
-      <a href="#papers">論文</a>
-      <a href="#honors">榮譽</a>
-      <a href="#team">成員</a>
-      <a href="#contact">聯絡</a>
-    </nav>
-    </div>
-  </header>
 
   <main id="main">
     <section class="hero">
@@ -49,8 +23,8 @@ const honorFilters = [
           <h1>EMO-LAB</h1>
           <p class="lede"><span>讓EMO的情緒</span> <span>化為成長的動力</span></p>
           <div class="cta">
-            <a class="btn primary" href="#products"><span class="eyes" aria-hidden="true"><i></i><i></i></span>看我們的作品</a>
-            <a class="btn ghost" href="#contact">聯絡我們</a>
+            <a class="btn primary" href="/works/"><span class="eyes" aria-hidden="true"><i></i><i></i></span>看我們的作品</a>
+            <a class="btn ghost" href="/about/">認識我們</a>
           </div>
         </div>
         <video
@@ -71,37 +45,71 @@ const honorFilters = [
       </div>
     </section>
 
+
+    <section class="section intro">
+      <div class="wrap intro-inner">
+        <h2>我們是誰</h2>
+        <div>
+          <p>
+            EMO-LAB 是一個小型研究團隊，專注在電腦視覺與手語辨識、多模態 AI 與大型語言模型，以及無人機與嵌入式系統。我們把研究問題做成能實際測試的原型，帶到國際研討會、發明展與黑客松接受檢驗，再把累積的能力做成大家可以直接使用的作品。
+          </p>
+          <p class="stats">
+            <a href="/publications/"><strong>{papers.length}</strong> 篇共同論文</a>
+            <a href="/honors/"><strong>{honors.length}</strong> 項共同獎項</a>
+            <a href="/publications/"><strong>{patents.length}</strong> 項專利申請</a>
+            <a href="/works/"><strong>{products.length}</strong> 個公開作品</a>
+            <a href="/articles/"><strong>{articles.length}</strong> 篇技術文章</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="research">
       <div class="wrap">
         <div class="section-head">
           <h2 class="det">研究方向</h2>
+          <p>三條研究主線，每一條都有完整的問題說明、方法、成果與名詞解釋。</p>
         </div>
         <ul class="themes">
           {
-            themes.map((t) => (
+            research.map((t) => (
               <li class="frame">
-                <div class="scan">
-                  <video
-                    class="lazy-video"
-                    muted
-                    loop
-                    playsinline
-                    preload="none"
-                    poster={t.image}
-                    width="720"
-                    height="720"
-                    aria-hidden="true"
-                  >
-                    <source src={`${t.video}.webm`} type="video/webm" />
-                    <source src={`${t.video}.mp4`} type="video/mp4" />
-                  </video>
-                </div>
-                <h3>{t.name}</h3>
-                <p>{t.detail}</p>
+                <a href={`/research/${t.slug}/`}>
+                  <div class="scan">
+                    <video
+                      class="lazy-video"
+                      muted
+                      loop
+                      playsinline
+                      preload="none"
+                      poster={t.image}
+                      width="720"
+                      height="720"
+                      aria-hidden="true"
+                    >
+                      <source src={`${t.video}.webm`} type="video/webm" />
+                      <source src={`${t.video}.mp4`} type="video/mp4" />
+                    </video>
+                  </div>
+                  <h3>{t.name}</h3>
+                  <p>{t.summary}</p>
+                  <span class="more">閱讀研究內容 →</span>
+                </a>
               </li>
             ))
           }
         </ul>
+      </div>
+    </section>
+
+    <section class="section" id="articles">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="det">技術文章</h2>
+          <p>從專案原始碼整理的實作筆記：做法、取捨與限制。</p>
+        </div>
+        <ArticleList articles={articles.slice(0, 3)} headingLevel="h3" />
+        <p class="see-all"><a href="/articles/">全部 {articles.length} 篇文章 →</a></p>
       </div>
     </section>
 
@@ -115,13 +123,13 @@ const honorFilters = [
           {
             products.map((p) => (
               <li class="frame">
-                <a href={p.url} target="_blank" rel="noopener">
+                <a href={`/works/${p.slug}/`}>
                   <img src={p.image} alt={`${p.name} 網站畫面`} width="960" height="600" loading="lazy" />
                   <div class="p-body">
                     <h3>{p.name}</h3>
                     <p class="p-tag">{p.tagline}</p>
                     <p>{p.description}</p>
-                    <span class="btn small go"><span class="eyes" aria-hidden="true"><i></i><i></i></span>前往網站</span>
+                    <span class="btn small go"><span class="eyes" aria-hidden="true"><i></i><i></i></span>看介紹</span>
                   </div>
                 </a>
               </li>
@@ -137,79 +145,31 @@ const honorFilters = [
           <h2 class="det">論文</h2>
           <img class="sticker" data-anim="tilt" src="/images/stickers/02-thinking.webp" alt="" width="240" height="240" loading="lazy" />
         </div>
-        <ol class="papers">
-          {
-            papers.map((p) => (
-              <li class="frame">
-                <p class="p-meta">
-                  <span>{p.year}</span>
-                  <span>{p.type}</span>
-                  {p.award && <span class="award">{p.award}</span>}
-                </p>
-                <h3>{p.title}</h3>
-                <p class="authors">
-                  {splitAuthors(p.authors).map((a, i) => (
-                    <>
-                      {i > 0 && ', '}
-                      {a.member ? <strong>{a.name}</strong> : a.name}
-                    </>
-                  ))}
-                </p>
-                <p class="venue">{p.venue}</p>
-              </li>
-            ))
-          }
-        </ol>
-        <div class="patent">
-          <h3>專利</h3>
-          {
-            patents.map((p) => (
-              <p>
-                {p.title}（{p.status}）
-              </p>
-            ))
-          }
+        <div class="paper-grid">
+          <PaperList papers={papers} />
         </div>
+        <p class="see-all"><a href="/publications/">論文與專利完整資訊 →</a></p>
       </div>
     </section>
 
     <section class="section" id="honors">
       <div class="wrap">
         <div class="section-head">
-          <h2 class="det">榮譽</h2>
+          <h2 class="det">精選榮譽</h2>
           <img class="sticker" data-anim="jump" src="/images/stickers/07-success.webp" alt="" width="240" height="240" loading="lazy" />
         </div>
-        <div class="filters" role="group" aria-label="篩選榮譽">
+        <ul class="hl">
           {
-            honorFilters.map((f) => (
-              <button type="button" class="chip" data-filter={f.id} aria-pressed={f.id === 'all' ? 'true' : 'false'}>
-                {f.label}
-                <span class="n">{f.count}</span>
-              </button>
+            highlights.map((h) => (
+              <li class="frame">
+                <span class="award">{h.award}</span>
+                <span class="work">{h.work}</span>
+                <small>{h.event}・<time datetime={h.date}>{h.date.slice(0, 4)}</time></small>
+              </li>
             ))
           }
-        </div>
-        {
-          honorYears.map((y) => (
-            <div class="year">
-              <h3>{y}</h3>
-              <ul class="honors">
-                {honors
-                  .filter((h) => h.date.startsWith(y))
-                  .map((h) => (
-                    <li data-cat={honorCat(h.award)}>
-                      <time datetime={h.date}>{h.date.slice(5).replace('-', '/')}</time>
-                      <span class={`award pill ${honorCat(h.award)}`}>{h.award}</span>
-                      <span class="work">
-                        {h.work}
-                        <small>{h.event}</small>
-                      </span>
-                    </li>
-                  ))}
-              </ul>
-            </div>
-          ))
-        }
+        </ul>
+        <p class="see-all"><a href="/honors/">全部 {honors.length} 項榮譽 →</a></p>
       </div>
     </section>
 
@@ -217,76 +177,25 @@ const honorFilters = [
       <div class="wrap">
         <div class="section-head">
           <h2 class="det">成員</h2>
+          <img class="sticker" data-anim="wave" src="/images/stickers/01-hello.webp" alt="" width="240" height="240" loading="lazy" />
         </div>
-        <ul class="team">
+        <ul class="team-mini">
           {
             members.map((m) => (
-              <li class:list={['member', { minor: !m.bio }]}>
-                <img src={m.avatar} alt="" width="96" height="96" loading="lazy" />
+              <li>
+                <img src={m.avatar} alt="" width="64" height="64" loading="lazy" />
                 <div>
-                  <p class="role">{m.role}</p>
-                  <h3>
-                    {m.zh ?? m.en}
-                    {m.zh && <span class="en">{m.en}（{m.nick}）</span>}
-                  </h3>
-                  {m.title && <p class="title">{m.title}</p>}
-
-                  {m.bio && <p class="bio">{m.bio}</p>}
-                  {m.links.length > 0 && (
-                    <ul class="links">
-                      {m.links.map((l) => (
-                        <li>
-                          <a href={l.href} target="_blank" rel="noopener">
-                            {l.label}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                  <strong>{m.zh ?? m.en}</strong>
+                  <span>{m.role}{m.title && `・${m.title}`}</span>
                 </div>
               </li>
             ))
           }
         </ul>
-        <div class="photos">
-          <img class="wide" src="/images/team/team-taipei.webp" alt="EMO-LAB 團隊成員在台北的合照" width="1400" height="779" loading="lazy" />
-          <img src="/images/team/e-event.webp" alt="團隊成員在 2025 E 化系統創意應用競賽現場" width="800" height="1200" loading="lazy" />
-          <img src="/images/team/tanet.webp" alt="張育丞在 TANET & ICS 2026 研討會發表" width="1000" height="750" loading="lazy" />
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <div class="wrap contact">
-        <div class="section-head">
-          <h2 class="det">聯絡</h2>
-          <img class="sticker" data-anim="wave" src="/images/stickers/01-hello.webp" alt="" width="240" height="240" loading="lazy" />
-        </div>
-        <ul>
-          {
-            members
-              .filter((m) => m.email)
-              .map((m) => (
-                <li>
-                  <span>{m.zh}</span>
-                  {m.email!.includes('[AT]') ? (
-                    <span class="mail">{m.email}</span>
-                  ) : (
-                    <a class="mail" href={`mailto:${m.email}`}>
-                      {m.email}
-                    </a>
-                  )}
-                </li>
-              ))
-          }
-        </ul>
+        <p class="see-all"><a href="/about/">認識 EMO-LAB 與成員</a>・<a href="/contact/">聯絡我們</a></p>
       </div>
     </section>
   </main>
-
-  <footer class="wrap foot">
-    <p>© {new Date().getFullYear()} EMO-LAB</p>
-  </footer>
 </Base>
 
 <script>
@@ -339,83 +248,12 @@ const honorFilters = [
     heroVideo.removeAttribute('autoplay');
     heroVideo.pause();
   }
-
-  // 榮譽篩選
-  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
-  chips.forEach((chip) =>
-    chip.addEventListener('click', () => {
-      const f = chip.dataset.filter;
-      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-      document.querySelectorAll<HTMLElement>('.honors li').forEach((li) => {
-        li.hidden = f !== 'all' && li.dataset.cat !== f;
-      });
-      document.querySelectorAll<HTMLElement>('.year').forEach((y) => {
-        y.hidden = !y.querySelector('.honors li:not([hidden])');
-      });
-    }),
-  );
-
-  // 導覽列標示目前所在區段
-  const links = new Map(
-    [...document.querySelectorAll<HTMLAnchorElement>('nav a')].map((a) => [a.hash.slice(1), a]),
-  );
-  const spy = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        links.forEach((a) => a.removeAttribute('aria-current'));
-        links.get(e.target.id)?.setAttribute('aria-current', 'true');
-      });
-    },
-    { rootMargin: '-45% 0px -50% 0px' },
-  );
-  links.forEach((_, id) => {
-    const el = document.getElementById(id);
-    if (el) spy.observe(el);
-  });
 </script>
 
 <style>
-  /* 頁首與主視覺固定為品牌淺色，與主視覺圖背景一致 */
-  .top,
   .hero {
     background: var(--hero-bg);
     color: #18212c;
-  }
-
-  .top-inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 2rem;
-    padding-block: 1.25rem;
-  }
-
-  .mark img {
-    height: 2.25rem;
-    width: auto;
-  }
-
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-    font-size: var(--step--1);
-  }
-
-  nav a {
-    text-decoration: none;
-    color: #56606d;
-  }
-
-  nav a:hover,
-  nav a[aria-current] {
-    color: #18212c;
-  }
-
-  nav a[aria-current] {
-    box-shadow: inset 0 -3px 0 var(--mint);
   }
 
   .hero {
@@ -479,20 +317,6 @@ const honorFilters = [
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: 2rem;
-  }
-
-  .photos {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1.4fr;
-    gap: 1rem;
-    margin-top: 2rem;
-  }
-
-  .photos img {
-    width: 100%;
-    height: clamp(12rem, 24vw, 18rem);
-    object-fit: cover;
-    border-radius: 1rem;
   }
 
   .themes {
@@ -569,230 +393,6 @@ const honorFilters = [
   }
 
 
-  .papers {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
-    gap: 1.75rem 3rem;
-  }
-
-  .papers h3 {
-    font-size: var(--step-1);
-    margin-block: 0.35rem 0.5rem;
-  }
-
-  .p-meta {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    font-size: var(--step--1);
-    color: var(--muted);
-  }
-
-  .p-meta span + span::before {
-    content: '/';
-    margin-right: 0.5rem;
-    color: var(--line);
-  }
-
-  .award {
-    color: var(--ink);
-    font-weight: 700;
-  }
-
-  .p-meta .award {
-    background: var(--signal);
-    color: var(--signal-ink);
-    padding: 0 0.4rem;
-  }
-
-  .p-meta .award::before {
-    display: none;
-  }
-
-  .authors {
-    font-size: var(--step--1);
-  }
-
-  .authors strong {
-    color: var(--bone);
-  }
-
-  .venue {
-    font-size: var(--step--1);
-    color: var(--muted);
-  }
-
-  .patent {
-    margin-top: 2rem;
-    padding: 1.25rem 1.5rem;
-    background: var(--surface);
-    border-left: 4px solid var(--signal);
-  }
-
-  .patent h3 {
-    font-size: var(--step-0);
-    margin-bottom: 0.5rem;
-  }
-
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .year[hidden],
-  .honors li[hidden] {
-    display: none;
-  }
-
-  /* 獎項標籤：金牌級最醒目，其次名次與論文獎 */
-  .pill {
-    justify-self: start;
-    padding: 0.1rem 0.6rem;
-    font-size: var(--step--1);
-    border: 2px solid transparent;
-    clip-path: var(--chamfer-sm);
-  }
-
-  .pill.gold {
-    background: var(--signal);
-    color: var(--signal-ink);
-  }
-
-  .pill.rank {
-    background: var(--mint);
-    color: #18212c;
-  }
-
-  .pill.paper {
-    border-color: var(--ink);
-  }
-
-  .pill.other {
-    font-weight: 400;
-    color: var(--muted);
-    padding-inline: 0;
-  }
-
-  .year {
-    display: grid;
-    grid-template-columns: 6rem 1fr;
-    gap: 1rem;
-    padding-block: 1rem;
-    border-top: 1px solid var(--line);
-  }
-
-  .year > h3 {
-    font-size: var(--step-2);
-    color: var(--bone);
-  }
-
-  .honors {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 1rem;
-  }
-
-  .honors li {
-    display: grid;
-    grid-template-columns: 4rem 9.5rem 1fr;
-    gap: 1rem;
-    align-items: baseline;
-  }
-
-  .honors time {
-    font-variant-numeric: tabular-nums;
-    color: var(--muted);
-    font-size: var(--step--1);
-  }
-
-  .work small {
-    display: block;
-    color: var(--muted);
-    font-size: var(--step--1);
-  }
-
-  .team {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 2rem;
-  }
-
-  .member {
-    display: grid;
-    grid-template-columns: 96px 1fr;
-    gap: 1.5rem;
-    max-width: 48rem;
-  }
-
-  .member img {
-    width: 96px;
-    height: 96px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 3px solid var(--bone);
-  }
-
-  .member h3 {
-    font-size: var(--step-2);
-  }
-
-  .member .en {
-    display: block;
-    font-size: var(--step-0);
-    font-weight: 400;
-    color: var(--muted);
-    margin-top: 0.25rem;
-  }
-
-  .role {
-    display: inline-block;
-    font-size: 0.875rem;
-    font-weight: 700;
-    background: var(--signal);
-    color: var(--signal-ink);
-    padding: 0.1rem 0.45rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .title {
-    margin-top: 0.5rem;
-    font-weight: 600;
-  }
-
-  .bio {
-    margin-top: 0.75rem;
-    max-width: 36em;
-  }
-
-  .links {
-    list-style: none;
-    padding: 0;
-    margin: 0.75rem 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1rem;
-    font-size: var(--step--1);
-  }
-
-  .minor {
-    align-items: center;
-  }
-
-  .minor img {
-    width: 64px;
-    height: 64px;
-    margin-left: 16px;
-  }
-
   .products {
     list-style: none;
     margin: 0;
@@ -857,41 +457,118 @@ const honorFilters = [
   }
 
 
-  .contact ul {
+  /* 首頁新增：介紹、精選榮譽、成員縮圖、連結 */
+  .intro-inner {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 1rem 2rem;
+  }
+
+  .intro h2 {
+    font-size: var(--step-2);
+  }
+
+  .intro p {
+    max-width: 44rem;
+  }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin-top: 1.25rem;
+  }
+
+  .stats a {
+    text-decoration: none;
+    color: var(--muted);
+  }
+
+  .stats strong {
+    font-size: var(--step-2);
+    color: var(--bone);
+    margin-right: 0.25rem;
+  }
+
+  .themes a {
+    display: block;
+    text-decoration: none;
+  }
+
+  .more {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-weight: 600;
+    color: var(--bone);
+  }
+
+  .paper-grid :global(.pub-list) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+    gap: 1.75rem 3rem;
+  }
+
+  .see-all {
+    margin-top: 1.75rem;
+    font-weight: 600;
+  }
+
+  .hl {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem 2rem;
   }
 
-  .contact li {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.5rem;
-    align-items: baseline;
+  .hl li {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border-left: 4px solid var(--signal);
   }
 
-  .contact li > span:first-child {
-    min-width: 4rem;
+  .hl .award {
+    font-weight: 700;
+    color: var(--bone);
+  }
+
+  .hl small {
     color: var(--muted);
-  }
-
-  .mail {
-    font-size: var(--step-1);
-    font-weight: 600;
-    word-break: break-all;
-  }
-
-  .foot {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 2rem;
-    padding-block: 2rem 3rem;
-    border-top: 1px solid var(--line);
     font-size: var(--step--1);
+  }
+
+  .team-mini {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.25rem 2rem;
+  }
+
+  .team-mini li {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .team-mini img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--bone);
+  }
+
+  .team-mini div {
+    display: grid;
+  }
+
+  .team-mini span {
     color: var(--muted);
+    font-size: var(--step--1);
   }
 
   @media (max-width: 760px) {
@@ -904,38 +581,8 @@ const honorFilters = [
       mask-image: none;
     }
 
-    .photos {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .photos .wide {
-      grid-column: 1 / -1;
-    }
-
-    .year {
+    .intro-inner {
       grid-template-columns: 1fr;
-    }
-
-    .honors li {
-      grid-template-columns: 3.75rem 1fr;
-    }
-
-    .honors .work {
-      grid-column: 2;
-    }
-
-    .member {
-      grid-template-columns: 64px 1fr;
-      gap: 1rem;
-    }
-
-    .member img {
-      width: 64px;
-      height: 64px;
-    }
-
-    .minor img {
-      margin-left: 0;
     }
   }
 </style>

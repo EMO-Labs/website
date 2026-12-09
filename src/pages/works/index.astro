@@ -1,0 +1,29 @@
+---
+import Page from '../../layouts/Page.astro';
+import { products } from '../../data/products';
+---
+
+<Page
+  title="作品｜EMO-LAB"
+  description="EMO-LAB 開發並公開提供的作品：Mac 風扇監控工具 Fan Control、Apple Container 圖形管理工具 Container Desk，以及免費姓名測驗「解碼你的名字」。"
+  heading="作品"
+  lede="除了研究原型，我們也做一些自己每天會用、也希望別人用得上的工具。每個作品都有獨立網站，這裡整理它們的功能、需求與常見問題。"
+>
+  <ul class="cards">
+    {
+      products.map((p) => (
+        <li>
+          <a href={`/works/${p.slug}/`}>
+            <img src={p.image} alt={`${p.name} 網站畫面`} width="960" height="600" loading="lazy" />
+            <div class="c-body">
+              <h2>{p.name}</h2>
+              <p class="p-tag">{p.tagline}</p>
+              <p>{p.description}</p>
+              <span class="more">看介紹 →</span>
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Page>

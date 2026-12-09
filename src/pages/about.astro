@@ -1,0 +1,206 @@
+---
+import Page from '../layouts/Page.astro';
+import { members, papers, honors, patents, schools } from '../data/lab';
+import { research } from '../data/research';
+import { products } from '../data/products';
+import { updated } from '../data/site';
+---
+
+<Page
+  title="關於 EMO-LAB｜成員與理念"
+  description="認識 EMO-LAB：由張育丞、龍禹丞與 Icerain Lin 組成的研究團隊，把手語辨識、電腦視覺與 AI 研究做成可測試的原型與作品。"
+  heading="關於 EMO-LAB"
+  lede="讓 EMO 的情緒，化為成長的動力。EMO-LAB 是一個小型研究團隊，把研究問題做成真的能測試、能展示、能被使用的系統。"
+>
+  <div class="prose">
+    <h2>我們在做什麼</h2>
+    <p>
+      EMO-LAB 的工作分成兩條線。一條是研究：電腦視覺與手語辨識、多模態 AI 與大型語言模型、無人機與嵌入式系統，成果以論文、競賽與專利的形式接受外部檢驗。另一條是作品：把研究過程中累積的能力，做成任何人都能直接使用的工具與網站。
+    </p>
+    <ul>
+      <li>研究方向：{research.map((r, i) => <>{i > 0 && '、'}<a href={`/research/${r.slug}/`}>{r.name}</a></>)}</li>
+      <li>作品：{products.map((p, i) => <>{i > 0 && '、'}<a href={`/works/${p.slug}/`}>{p.name}</a></>)}</li>
+      <li>
+        共同成果：<a href="/publications/">{papers.length} 篇研討會論文</a>、{patents.length} 項專利申請、<a href="/honors/">{honors.length} 項競賽與發明展獎項</a>
+      </li>
+    </ul>
+
+    <h2>成員</h2>
+  </div>
+
+  <ul class="team">
+    {
+      members.map((m) => (
+        <li class:list={['member', { minor: !m.bio }]}>
+          <img src={m.avatar} alt="" width="96" height="96" loading="lazy" />
+          <div>
+            <p class="role">{m.role}</p>
+            <h3>
+              {m.zh ?? m.en}
+              {m.zh && <span class="en">{m.en}（{m.nick}）</span>}
+            </h3>
+            {m.title && <p class="title">{m.title}</p>}
+            {m.affiliation && <p class="aff">{m.affiliation}</p>}
+            {m.bio && <p class="bio">{m.bio}</p>}
+            {m.links.length > 0 && (
+              <ul class="links">
+                {m.links.map((l) => (
+                  <li>
+                    <a href={l.href} target="_blank" rel="noopener">
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="photos">
+    <img class="wide" src="/images/team/team-taipei.webp" alt="EMO-LAB 團隊成員在台北的合照" width="1400" height="779" loading="lazy" />
+    <img src="/images/team/e-event.webp" alt="團隊成員在 2025 E 化系統創意應用競賽現場" width="800" height="1200" loading="lazy" />
+    <img src="/images/team/tanet.webp" alt="張育丞在 TANET & ICS 2026 研討會發表" width="1000" height="750" loading="lazy" />
+  </div>
+
+  <div class="prose">
+    <h2>我們的背景</h2>
+    <p>
+      兩位主要成員都畢業於{schools[0].replace('（大學部）', '')}，之後在{schools[1].replace('（碩士）', '')}繼續攻讀碩士；張育丞目前就讀國立清華大學資訊工程博士班並擔任大學講師，龍禹丞就讀國立臺北科技大學人工智慧科技碩士學位學程，也曾在高職彈性課程教授 Node-RED、工業控制與 AI 視覺整合。
+    </p>
+    <p>
+      我們相信研究不應只停在論文裡。從手語拼字到工廠安全、從法律問答到捷運客服，我們挑的題目都有清楚的使用者，也都必須做出能實際操作的原型。
+    </p>
+
+    <h2>內容原則</h2>
+    <p>為了讓這個網站的資訊可以信任，我們遵守幾條規則：</p>
+    <ul>
+      <li>論文、專利與獎項只收錄成員共同參與、並能在成員個人網站或主辦單位資料中查到的項目。</li>
+      <li>研究頁只描述已公開的方法與成果；沒有公開數據（例如準確率、資料集規模）的部分不寫、不估。</li>
+      <li>名詞解釋屬一般技術背景，用來幫助讀者理解，不代表論文的實作細節。</li>
+      <li>作品的版本與系統需求以各作品官網為準。</li>
+    </ul>
+    <p>本站內容最後核對日期為 <time datetime={updated}>{updated}</time>。如果發現錯誤，歡迎透過<a href="/contact/">聯絡頁</a>告訴我們。</p>
+  </div>
+</Page>
+
+<style>
+  .team {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 2rem;
+  }
+
+  .member {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 1.5rem;
+    max-width: 48rem;
+  }
+
+  .member img {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--bone);
+  }
+
+  .member h3 {
+    font-size: var(--step-2);
+  }
+
+  .member .en {
+    display: block;
+    font-size: var(--step-0);
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+
+  .role {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 700;
+    background: var(--signal);
+    color: var(--signal-ink);
+    padding: 0.1rem 0.45rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .title {
+    margin-top: 0.5rem;
+    font-weight: 600;
+  }
+
+  .aff {
+    color: var(--muted);
+  }
+
+  .bio {
+    margin-top: 0.75rem;
+    max-width: 36em;
+  }
+
+  .links {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    font-size: var(--step--1);
+  }
+
+  .minor {
+    align-items: center;
+  }
+
+  .minor img {
+    width: 64px;
+    height: 64px;
+    margin-left: 16px;
+  }
+
+  .photos {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.4fr;
+    gap: 1rem;
+    margin-block: 2.5rem 1rem;
+  }
+
+  .photos img {
+    width: 100%;
+    height: clamp(12rem, 24vw, 18rem);
+    object-fit: cover;
+    border-radius: 1rem;
+  }
+
+  @media (max-width: 760px) {
+    .photos {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .photos .wide {
+      grid-column: 1 / -1;
+    }
+
+    .member {
+      grid-template-columns: 64px 1fr;
+      gap: 1rem;
+    }
+
+    .member img {
+      width: 64px;
+      height: 64px;
+    }
+
+    .minor img {
+      margin-left: 0;
+    }
+  }
+</style>

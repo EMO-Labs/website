@@ -1,0 +1,65 @@
+---
+import type { Article } from '../data/articles';
+
+interface Props {
+  articles: Article[];
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { articles, headingLevel = 'h2' } = Astro.props;
+const H = headingLevel;
+---
+
+<ul class="article-list">
+  {
+    articles.map((a) => (
+      <li>
+        <a href={`/articles/${a.slug}/`}>
+          <p class="a-meta">
+            <time datetime={a.date}>{a.date}</time>・約 {a.minutes} 分鐘・{a.tags.slice(0, 3).join('、')}
+          </p>
+          <H>{a.title}</H>
+          <p class="a-desc">{a.description}</p>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .article-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  a {
+    display: grid;
+    gap: 0.4rem;
+    padding: 1.25rem 1.5rem;
+    text-decoration: none;
+    background: var(--surface);
+    border: 2px solid var(--line);
+  }
+
+  a:hover,
+  a:focus-visible {
+    border-color: var(--mint);
+  }
+
+  h2,
+  h3 {
+    font-size: var(--step-1);
+  }
+
+  .a-meta {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .a-desc {
+    color: var(--muted);
+  }
+</style>

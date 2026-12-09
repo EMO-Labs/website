@@ -1,0 +1,87 @@
+---
+import Page from '../../layouts/Page.astro';
+import PaperList from '../../components/PaperList.astro';
+import HonorList from '../../components/HonorList.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import { articlesFor } from '../../data/articles';
+import { research } from '../../data/research';
+import { papers, honors } from '../../data/lab';
+
+export function getStaticPaths() {
+  return research.map((r) => ({ params: { slug: r.slug }, props: { topic: r } }));
+}
+
+const { topic } = Astro.props;
+const related = papers.filter((p) => topic.paperTitles.includes(p.title));
+const relatedHonors = honors.filter((h) => topic.honorWorks.includes(h.work));
+const others = research.filter((r) => r.slug !== topic.slug);
+const relatedArticles = articlesFor(`/research/${topic.slug}/`);
+---
+
+<Page
+  title={`${topic.name}｜EMO-LAB 研究`}
+  description={topic.summary}
+  heading={topic.name}
+  lede={topic.intro}
+  crumbs={[{ href: '/research/', label: '研究方向' }]}
+>
+  <article class="prose">
+    {
+      topic.sections.map((s) => (
+        <>
+          <h2>{s.heading}</h2>
+          {s.paragraphs.map((p) => <p>{p}</p>)}
+          {s.bullets && (
+            <ul>
+              {s.bullets.map((b) => <li>{b}</li>)}
+            </ul>
+          )}
+        </>
+      ))
+    }
+
+    {
+      relatedArticles.length > 0 && (
+        <>
+          <h2>延伸閱讀：技術文章</h2>
+          <ArticleList articles={relatedArticles} headingLevel="h3" />
+        </>
+      )
+    }
+
+    <h2>名詞解釋</h2>
+    <dl class="glossary">
+      {
+        topic.glossary.map((g) => (
+          <div>
+            <dt>{g.term}</dt>
+            <dd>{g.def}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    {
+      related.length > 0 && (
+        <>
+          <h2>相關論文</h2>
+          <PaperList papers={related} />
+        </>
+      )
+    }
+
+    {
+      relatedHonors.length > 0 && (
+        <>
+          <h2>相關榮譽</h2>
+          <HonorList honors={relatedHonors} />
+        </>
+      )
+    }
+
+    <h2>其他研究方向</h2>
+    <ul>
+      {others.map((o) => <li><a href={`/research/${o.slug}/`}>{o.name}</a>：{o.summary}</li>)}
+    </ul>
+  </article>
+</Page>

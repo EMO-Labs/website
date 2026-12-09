@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import { articles } from '../../data/articles';
+
+export function getStaticPaths() {
+  return articles.map((a) => ({ params: { slug: a.slug }, props: { article: a } }));
+}
+
+const { article: a } = Astro.props;
+const { Content } = a;
+const others = articles.filter((o) => o.slug !== a.slug).slice(0, 3);
+const canonical = new URL(`/articles/${a.slug}/`, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: a.title,
+  description: a.description,
+  datePublished: a.date,
+  inLanguage: 'zh-Hant-TW',
+  author: { '@type': 'Person', name: a.author },
+  publisher: { '@type': 'Organization', name: 'EMO-LAB', url: 'https://emo-lab.com/' },
+  mainEntityOfPage: canonical,
+  keywords: a.tags.join(', '),
+};
+---
+
+<Base title={`${a.title}｜EMO-LAB`} description={a.description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <main id="main" class="page">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="麵包屑">
+        <ol>
+          <li><a href="/">首頁</a></li>
+          <li><a href="/articles/">技術文章</a></li>
+          <li aria-current="page">{a.title}</li>
+        </ol>
+      </nav>
+      <article>
+        <header class="page-head">
+          <h1>{a.title}</h1>
+          <p class="byline">
+            {a.author}・<time datetime={a.date}>{a.date}</time>・約 {a.minutes} 分鐘
+          </p>
+          <ul class="tags">{a.tags.map((t) => <li>{t}</li>)}</ul>
+        </header>
+        <div class="prose article-body">
+          <Content />
+        </div>
+        <footer class="prose article-foot">
+          {
+            a.repo && (
+              <p>
+                原始碼：<a href={a.repo} target="_blank" rel="noopener">{a.repo.replace('https://', '')}</a>
+              </p>
+            )
+          }
+          {a.related && <p>相關頁面：<a href={a.related.href}>{a.related.label}</a></p>}
+        </footer>
+      </article>
+
+      <section class="prose more-articles">
+        <h2>更多文章</h2>
+        <ArticleList articles={others} headingLevel="h3" />
+        <p><a href="/articles/">全部技術文章 →</a></p>
+      </section>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .byline {
+    margin-top: 1rem;
+    color: var(--muted);
+  }
+
+  .tags {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tags li {
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.1rem 0.6rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+
+  .article-foot {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--step--1);
+  }
+
+  .more-articles {
+    margin-top: 3rem;
+  }
+</style>
