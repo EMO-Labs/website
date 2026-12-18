@@ -2,3 +2,13 @@
 /quiz/ https://nametest.emo-lab.com/ 301
 /quiz/name https://nametest.emo-lab.com/ 301
 /quiz/name/ https://nametest.emo-lab.com/ 301
+
+# Older lab URLs for projects and papers that now have permanent canonical pages.
+/projects/sign-language https://roy.emo-lab.com/zho/projects/sign-language/ 301
+/projects/sign-language/ https://roy.emo-lab.com/zho/projects/sign-language/ 301
+/projects/metro-mcp https://roy.emo-lab.com/zho/projects/metro-mcp/ 301
+/projects/metro-mcp/ https://roy.emo-lab.com/zho/projects/metro-mcp/ 301
+/publications/wasn-sign-language https://roy.emo-lab.com/zho/publications/wasn-sign-language/ 301
+/publications/wasn-sign-language/ https://roy.emo-lab.com/zho/publications/wasn-sign-language/ 301
+/publications/sign-language-paper https://roy.emo-lab.com/zho/publications/sign-language-paper/ 301
+/publications/sign-language-paper/ https://roy.emo-lab.com/zho/publications/sign-language-paper/ 301
